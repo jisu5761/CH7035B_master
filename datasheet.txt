@@ -1,0 +1,2292 @@
+Chrontel                                                          CH7035B
+
+                                                                                                                 Full Datasheet
+
+                          CH7035B DVI Transmitter
+
+FEATURES                                                GENERAL DESCRIPTION
+
+· DVI encoder support up to 1080p                       The Chrontel CH7035B is specifically designed for
+
+· SPDIF audio interface supports either 16-bit or 20- consumer electronics device and PC markets which
+
+   bit stereo data for up to 192kHz/2ch                 multiple high definition content display formats are
+
+· Support 2 channel I2S digital audio input for up to required. With its advanced video encoder, flexible
+
+   24-bit data stream (32kHz, 44.1kHz, 48kHz, scaling engine and easy-to-configure audio interface, the
+
+   88.2kHz, 96kHz, 176.4kHzand 192kHz)                  CH7035B satisfies manufactures' products display
+
+· DDC master for reading EDID                           requirements and reduce their costs of development and
+
+· Hot plug detection for DVI                            time-to-market.
+
+· On-chip frame buffer supports frame rate conversion
+   provides the graphic controller the flexibility of The CH7035B's 24-bit parallel bus accepts a wide range
+                                                        of input data formats from the graphic controller. The
+   video timing output
+                                                        built-in video port    supports 8/12/16/18/24-bit data
+·  Advanced scaling engine to upsize/downsize  input    interface as well as  80/86 MPU interface. The video
+   resolution for DVI display up to 1080p
+                                                        format conversion module is capable of translating digital
+·  Supports 8/12/16/18/24-bit parallel interface input  RGB-565, RGB-666, RGB-888 or YCrCb (ITU-R 656,
+·  for either RGB format (RGB-565, RGB-666 or           ITU-R 601) signal to the DVI signal, combining with the
+   RGB-888 and etc.) or YCrCb format (ITU-R 656 or      audio stream. The device's video capture block supports
+   ITU-R 601). 80/86 MPU interface and DE only          input display resolution for up to 1366x768 which can be
+   mode are also supported.                             either interlaced or non-interlaced timing.
+   Wide range of input resolutions support for up to
+
+·  1366x768 (i.e. 640x480, 720x480, 720x576,            The CH7035B has incorporated a high speed SDRAM to
+·  800x600, 1024x600, 1024x768, 1280x800, and etc.)     help manufactures design their product to achieve
+   Image display rotation support at 90/180/270 degree  simultaneous LCD and DVI display. A sophisticated
+·  or flipped in horizontal/vertical position           frame rate conversion technology in the device's scaler
+   Pixel clock input frequency support for up to 165    retrieves LCD data from the SDRAM frame buffer, and
+   MHz                                                  increases the native display resolution up to 1080p DVI
+
+   IO Supply Voltages from 1.2V to 3.3V and display. Furthermore, the CH7035B provides additional
+   SPC/SPD Supply Voltages from 1.8V to 3.3V.
+                                                        image manipulation features including image rotation,
+· Programmable power management
+                                                        which can be implemented through programming internal
+· Device fully programmable through serial port or registers.
+   can automatically load firmware from Chrontel Boot
+
+     ROM (CH9904)                                       The device supports both SPDIF and 2-channel I²S digital
+· Offered in a 88-pin QFN package                       audio input. Its high fidelity audio decoder engine has
+
+                                                        the capability of sampling audio frequency for up to
+
+APPLICATION                                             192k/2ch. The SPIDF supports PCM encoded data and
+                                                        compressed audio including Dolby Digital and DTS.
+
+· Mobile Phones / Tablet Devices                        The CH7035B has an image enhancement function that
+· Smartbooks / Ultrabooks                               can fine tune brightness, contrast, hue and saturation
+· Digital Cameras                                       down to the pixel-level.
+· DVD Players or Recorders
+
+· Portable Media Players
+
+                                                        When the HPD signal is asserted, the CH7035B will
+
+                                                        automatically generate an interrupt to the processor. A
+
+                                                        build-in DDC port can read the EDID data from DVI
+
+                                                        monitor through programming. registers by the processor.
+
+201-1000-026 Rev1.13 07/23/2013                                               1
+CHRONTEL                                                            CH7035B
+
+                       SDRAM
+
+                       Scaler
+
+   D[23:0]   Input                   Video
+            format                   Format
+            decoder
+
+   SPDIF    SPDIF
+            decoder
+                                                                                  TLC*/TLC
+                       Audio packet  Mix video and audio   TMDS     Differential  TDC0*/TDC0
+                            org                           (TERC4)    serializer   TDC1*/TDC1
+                                                          encoder                 TDC2*/TDC2
+
+   I2S_CK     I2S
+   I2S_WS   decoder
+   I2S_D
+
+   SPC                                                                            DDC_SC
+                                                                                  DDC_SD
+            I2C slave   Registers,                        EDID MCU                 IRQ
+                       EDID buffer
+   SPD                                                                            SPCM
+                                                                                  SPDM
+   HPD
+
+                       Figure 1: Functional Block Diagram
+
+2                                                         201-1000-032 Rev1.13 07/23/2013
+CHRONTEL                         CH7035B
+
+                            TABLE OF CONTENTS
+
+FEATURES ....................................................................................................................................... 1
+
+GENERAL DESCRIPTION ................................................................................................................. 1
+
+APPLICATION.................................................................................................................................. 1
+
+1.0     PIN-OUT ............................................................................................................................ 5
+
+   1.1  Package Diagram ...........................................................................................................................................5
+   1.2  Pin Description ..............................................................................................................................................6
+
+2.0 FUNCTIONAL DESCRIPTION .............................................................................................. 9
+
+   2.1 Video output ..................................................................................................................................................9
+      2.1.1 Overview ...............................................................................................................................................9
+      2.1.2 Input Clock and Data Timing Diagram..................................................................................................9
+      2.1.3 Input data voltage ................................................................................................................................10
+      2.1.4 Input data format..................................................................................................................................10
+
+   2.2 Audio Input..................................................................................................................................................12
+      2.2.1 SPDIF Input .........................................................................................................................................12
+      2.2.2 I2S Input ..............................................................................................................................................12
+
+   2.3 DVI Output ..................................................................................................................................................13
+   2.4 EDID Buffer ................................................................................................................................................15
+   2.5 Testing Functions and Power Down Mode..................................................................................................15
+
+      2.5.1 Test Pattern Select ...............................................................................................................................15
+      2.5.2 SDRAM Power Down .........................................................................................................................15
+
+3.0     REGISTER CONTROL ....................................................................................................... 16
+
+   3.1  Control Registers Map .................................................................................................................................16
+   3.2  Register Descriptions...................................................................................................................................18
+
+4.0     ELECTRICAL SPECIFICATIONS........................................................................................ 32
+
+   4.1  Absolute Maximum Ratings ........................................................................................................................32
+   4.2  Recommended Operating Conditions ..........................................................................................................32
+   4.3  Electrical Characteristics .............................................................................................................................33
+   4.4  Digital Inputs / Outputs DC Specifications..................................................................................................33
+   4.5  Digital Inputs / Outputs AC Specifications.................................................................................................34
+   4.6  TMDS Output Specifications.......................................................................................................................34
+
+5.0 PACKAGE DIMENSIONS ................................................................................................... 35
+
+6.0 REVISION HISTORY ......................................................................................................... 36
+
+201-1000-032 Rev1.13 07/23/2013  3
+CHRONTEL                      CH7035B
+
+          FIGURES AND TABLES
+
+LIST OF FIGURES
+
+Figure 1: Functional Block Diagram .............................................................................................................................2
+Figure 2: 88 pin QFN Package (Top View)...................................................................................................................5
+Figure 3: Clock and Data Input Timing in 3x Multiplexed Mode .................................................................................9
+Figure 4: SDR and DDR Input Data Formats................................................................................................................9
+Figure 5: Horizontal Input Timing...............................................................................................................................10
+Figure 6: Vertical Input Timing...................................................................................................................................10
+Figure 7: 80/86 MPU Interface Timing .......................................................................................................................10
+Figure 8: SPDIF interface format ................................................................................................................................12
+Figure 9: I2S interface format......................................................................................................................................13
+Figure 10: 88 Pin QFN Package (10 x 10 mm) ...........................................................................................................35
+
+LIST OF TABLES
+
+Table 1: Pin Name Descriptions (QFN88 Package) ......................................................................................................6
+Table 2: Input data format ..........................................................................................................................................11
+Table 3: TMDS video formats the CH7035B supports................................................................................................13
+Table 4: DVI output formats the CH7035B supports ..................................................................................................14
+Table 5: Popular panel size..........................................................................................................................................14
+Table 6: Test Pattern Selection ....................................................................................................................................15
+Table 7: Serial Port Register Map ...............................................................................................................................16
+Table 8: TEST PATTERN...........................................................................................................................................27
+Table 9: TMDS output specification ...........................................................................................................................34
+
+4         201-1000-032 Rev1.13 07/23/2013
+CHRONTEL                                                                                          CH7035B
+
+1.0 PIN-OUT
+
+1.1 Package Diagram
+
+88 D22
+   87 D23
+      86 H/WEB
+          85 V
+             84 DE/CSB
+                83 VDDIO
+                    82 GCLK
+                       81 IRQ
+                          80 VSWING
+                              79 AGND
+                                 78 NC
+                                    77 AVDD
+                                        76 NC
+                                           75 AGND
+                                               74 NC
+                                                  73 AVDD
+                                                     72 SPCM
+                                                         71 AVDD_PLL
+                                                            70 AGND_PLL
+                                                               69 SPDM
+                                                                   68 XI/FIN
+                                                                       67 XO
+
+      D21 1                                                   66 NC
+      D20 2
+                                                              65 GPIO
+      D19 3
+      D18 4                                                   64 DDC_SD
+      D17 5
+      D16 6                                                   63 DDC_SC
+RESETB 7                                                      62 GNDMQ
+                                                              61 VDDMQ
+      D15 8                                                                                       VDDMS
+                                 CHRONTEL                     60                                  GNDMS
+ VDDMS 9                          CH7035B                     59
+                                    88QFN                     58 I2S_CK
+   DVDD 10
+GNDMS 11                                                      57 I2S_WS
+
+      D14 12                                                  56 I2S_D/SPDIF
+      D13 13
+      D12 14                                                  55 SPD
+      D11 15
+      D10 16                                                  54 SPC
+      D9 17                                                   53 VDDMQ
+      D8 18
+      D7 19                                                   52 GNDMQ
+      D6 20                                                   51 HPD
+                                                              50 Reserved
+      D5 21                                                   49 NC
+
+   AGND 22                                                    48 NC
+
+                                                              47 AGND
+
+                                                              46 AVDD
+
+                                                              45 DGND
+
+              AVDD 23
+                 NC 24
+                    D4 25
+                        D3 26
+                           D2 27
+                              D1 28
+                                  D0 29
+
+                                     VDDH 30
+                                        TLC* 31
+
+                                            TLC 32
+                                               VSSH 33
+                                                  TDC0* 34
+                                                      TDC0 35
+                                                         TDC1* 36
+                                                             TDC1 37
+                                                                VSSH 38
+                                                                   TDC2* 39
+                                                                       TDC2 40
+                                                                          VDDH 41
+                                                                              DVDD 42
+                                                                                 Reserved 43
+                                                                                     Reserved 44
+
+                     Figure 2: 88 pin QFN Package (Top View)
+
+201-1000-032 Rev1.13 07/23/2013                                                                          5
+CHRONTEL                                        CH7035B
+
+1.2 Pin Description
+
+Table 1: Pin Name Descriptions (QFN88 Package)
+
+Pin #   Type Symbol       Description
+
+1~6,8,  In   D[23:0]      Data Input
+12~21,                    These pins accept 24 data input lines from a digital video port of a
+25~29,  In   RESETB       graphics controller. The swing is defined by VDDIO.
+87~88,                    All the unused Data input pins should be pulled low with 10K
+7       Out  TLC*,TLC     resistors or shorted to Ground directly.
+                          Reset Input
+31,32   Out  TDC0*,TDC0   When this pin is low, the device is held in the power-on reset
+34,35                     condition. When this pin is high, reset is controlled through the serial
+36,37   Out  TDC1*,TDC1   port.
+39,40                     DVI Clock Outputs
+43      Out  TDC2*,TDC2   These pins provide the differential clock output for the DVI .
+44                        DVI Data Channel 0 Outputs
+50      N/A Reserved      These pins provide the DVI differential outputs for data channel 0
+                          DVI Data Channel 1 Outputs
+51      N/A Reserved      These pins provide the DVI differential outputs for data channel 1
+                          DVI Data Channel 2 Outputs
+54      N/A Reserved      These pins provide the DVI differential outputs for data channel 2
+                          Reserved
+55      In   HPD          This pin should connect to DVDD directly
+                          Reserved
+56      In   SPC          This pin should connect to DGND directly
+                          Reserved
+57      In/out SPD        This pin should be left open or pulled low with a 10 K resistor in the
+58                        application.
+63      In   I2S_D/SPDIF  Hot Plug Detect
+                          This input pin determines whether the DVI output driver is connected
+64      In   I2S_WS       to a DVI monitor. This pin should be pull low with 47 K Resistor.
+                          Serial Port Clock Input
+65      In   I2S_CK       This pin functions as the clock pin of the serial port. External pull-up
+67                        6.8 K resister is required.
+6       Out  DDC_SC       Serial Port Data Input / Output
+                          This pin functions as the bi-directional data pin of the serial port.
+        In/out DDC_SD     External pull-up 6.8 K resister is required.
+                          I2S Data input or SPDIF Audio Signal Input
+        In/out GPIO       In default, this pin is configured to SPDIF audio signal input. The
+                          signal level is 0-2.5V.
+        Out  XO           I2S audio input can be configured through programming CH7035B
+                          registers.
+                          I2S Channel Select Signal
+
+                          I2S Clock Signal
+
+                          Routed Serial Port Clock Output to DDC
+                          This pin functions as the clock bus of the serial port to DDC receiver.
+                          This pin will require a pull-up 1.8 K resistor to the desired voltage
+                          level. A pull-low resistor 10 K to ground if unused.
+                          Routed Serial Port Data to DDC
+                          This pin functions as the bi-directional data pin of the serial port to
+                          DDC receiver. This pin will require a pull-up 1.8 K resistor to the
+                          desired voltage level. A pull-low resistor 10 K to ground if unused
+                          General Purpose Input Output
+
+                          Crystal Output
+                          A parallel resonance crystal should be attached between this pin and
+
+                                                          201-1000-032 Rev1.13 07/23/2013
+CHRONTEL                                                                   CH7035B
+
+Pin #        Type Symbol         Description
+
+68           In     XI/FIN       XI/FIN. However, if an external CMOS clock is attached to XI/FIN,
+                                 XO should be left open.
+69           In/Out SPDM         Crystal Input / External Reference Input
+                                 A parallel resonance crystal should be attached between this pin and
+72           Out    SPCM         XO. However, an external 3.3V CMOS compatible clock can drive
+                                 the XI/FIN input.
+80           In     VSWING       Routed Serial Port Data to CH9904 BOOT ROM
+                                 This pin functions as the bi-directional data pin of the serial port to
+81           Out    IRQ          CH9904 BOOT ROM. This pin will require a pull-up 6.8 K resistor
+                                 to the desired voltage level. A pull-low resistor 10K to ground if
+82           In     GCLK         unused.
+                                 Routed Serial Port Clock Output to CH9904 BOOT ROM
+84           In     DE/CSB       This pin functions as the clock bus of the serial port to CH9904 BOOT
+                                 ROM. This pin will require a pull-up 6.8 K resistor to the desired
+85           In/out V            voltage level. A pull-low resistor 10 K to ground if unused.
+                                 VSWING
+86           In/out H/WEB
+                                 This pin sets the swing level of the DVI outputs. A 1.2 KW
+24, 48, 49,  N/A    NC
+66, 74, 76,                      (1 %) resistor should be connected between this pin and
+78           Power  VDDMS
+9,60         Power  GNDMS        AGND using short and wide traces.
+             Power  DVDD
+59,11        Power  DGND         Programmed Interrupt output.
+             Power  AVDD         External Clock Inputs
+10,42                            The input is the clock signal input to the device for use with the H, V,
+             Power  AGND         DE and D[23:0] data.
+45                               Data Input Indicator
+             Power  VDDH         When the pin is high, the input data is active.
+23, 46, 73,                      When the pin is low, the input data is blanking.
+77                               It is also a CSB signal input of MPU interface
+22, 47, 75,                      The amplitude will be 0V to VDDIO.
+79                               Vertical Sync Input/Output
+30,41                            When the SYO control bit is low, this pin accepts a vertical sync input
+                                 for use with the input data. The amplitude will be 0 to VDDIO.
+                                 When the SYO control bit is high, the device will output a vertical
+                                 sync pulse. The output is driven from the VDDIO supply.
+                                 Horizontal Sync Input / Output
+                                 When the SYO control bit is low, this pin accepts a horizontal sync
+                                 input for use with the input data. The amplitude will be 0 to VDDIO.
+                                 When the SYO control bit is high, the device will output a horizontal
+                                 sync pulse. The output is driven from the VDDIO supply.
+                                 It is also the WEB signal of MPU interface.
+                                 Not Connect
+                                 These pins should be left open.
+
+                                 SDRAM Power Supply (3.3V)
+
+                                 SDRAM Ground
+
+                                 Digital Power Supply (1.8V)
+
+                                 Digital Ground
+
+                                 Analog Power Supply (3.3V)
+
+                                 Analog Ground
+
+                                 DVI Power Supply (3.3V)
+
+201-1000-032 Rev1.13 07/23/2013  7
+CHRONTEL                                                         CH7035B
+
+Pin #  Type   Symbol    Description
+
+33,38  Power  VSSH      DVI Ground
+53,61  Power  VDDMQ     SDRAM output buffer Power Supply (3.3V)
+52,62  Power  GNDMQ     SDRAM output buffer Ground
+71     Power  AVDD_PLL  PLL Power Supply (1.8V)
+70     Power  AGND_PLL  PLL Ground
+83     Power  VDDIO     IO Power Supply (1.2-3.3V)
+
+8                       201-1000-032 Rev1.13 07/23/2013
+CHRONTEL                                                                                                CH7035B
+
+2.0 FUNCTIONAL DESCRIPTION
+
+2.1 Video output
+
+2.1.1   Overview
+
+Five distinct methods of transferring data to the CH7035B are described below.
+  1. Unitary data, clock input at 1X the pixel rate (SDR mode)
+  2. Multiplexed data, clock input at 1X of pixel rate (DDR mode)
+  3. Multiplexed data, clock input at 2X of pixel rate
+  4. Multiplexed data, clock input at 3X of pixel rate
+  5. 80/86 MPU interface
+  6. DE only mode
+
+For the multiplexed data, clock at 1X pixel rate, the data applied to the CH7035B is latched with both edges of the
+clock (also referred to as dual edge transfer mode or DDR). For the multiplexed data, clock at 2X or 3X pixel rate
+the data applied to the CH7035B is latched with one edge of the clock (also known as single edge transfer mode or
+SDR). For the unitary data, clock at 1X pixel rate, the data applied to the CH7035B is latched with one edge of the
+clock .The polarity of the pixel clock can be reversed through serial port control. H sync and V sync can be input
+individually or embedded into data signal such as BT656 input format.
+
+2.1.2   Input Clock and Data Timing Diagram
+
+Figure 3 to Figure 7 below shows the timing diagram for input data and clocks. The timing requirements are given
+in later section.
+
+Xclk    P0a  P0b             P0c  P1a  P1b  P1c  P2a  P2b  P2c  ...       Pna       Pnb  Pnc  ...
+
+ (3x)
+
+Data
+
+             One Pixel
+
+                        Figure 3: Clock and Data Input Timing in 3x Multiplexed Mode
+
+Xclk    P0a             P0b       P1a       P1b  P2a       P2b       ...       Pna       Pnb       ...
+
+  (2x)
+
+Xclk
+
+ (1x)
+
+Data
+
+             One Pixel
+
+                                       Figure 4: SDR and DDR Input Data Formats
+
+(Note: In Figure 4, the first XCLK waveform represents the input clock for single edge transfer (SDR) methods.
+The second XCLK waveform represents the input clock for the dual edge transfer (DDR) method.)
+
+201-1000-032 Rev1.13 07/23/2013                                                                         9
+CHRONTEL                                                                                                        CH7035B
+
+                                                HW                                                               HT
+                                                                                                                         HA
+      Hsync                                                                                                                                                                                                                HO
+      DE
+     Data                                                          Figure 5: Horizontal Input Timing
+      Xclk
+                                                                                                                   VT
+          (1x)                                                                                                                                                                                                                              VO
+
+                                                          VW                                                                      VA
+
+     Vsync                                                          Figure 6: Vertical Input Timing
+     Hsync
+     Line
+     DE
+
+    VSYNC
+    CSB
+
+    WEB
+
+    D[23:0]
+
+    D[15:0]                                                   ...          ...
+
+    D[7:0]
+
+                                              Figure 7: 80/86 MPU Interface Timing
+
+(Note: VSYNC pulse of 80/86 MPU interface is not necessary for each input frame, it is required to appear at least
+one time at any input frame blank period.)
+
+2.1.3        Input data voltage
+
+The voltage level of input pins D [23:0], H/WEB, V, DE/CSB are from 0 to VDDIO. These pins support two input
+mode, one is CMOS mode, and the other is pseudo differential mode. The default is CMOS mode with CMOS level
+on these pins. When control bit DIFFEN is high, the input is pseudo differential mode that uses a reference voltage
+(VREF) to compare with input voltage and decide input logic value. The VREF value can be 80%, 70%, 60% and
+50% of VDDIO value, referring to VRTM [1:0]. The pseudo differential mode can accept the wide range of the
+input voltage level from 1.2v to 3.3v, while the CMOS mode can accept 1.8v to 3.3v input voltage.
+
+2.1.4        Input data format
+
+The following table indicates the supported input data format by CH7035B.
+
+10                                                                 201-1000-032  Rev1.13  07/23/2013
+CHRONTEL                                                                         CH7035B
+
+Table 2: Input data format
+
+MULTI      IDF D [23:16]                      D [15:8]                           D [7:0]
+                                              G [7:0]                            B [7:0]
+0          0                R [7:0]           2'b00,G [5:0]                      2'b00,B [5:0]
+                                              2'b00,G [5:0]                      3'b000,B [4:0]
+           1                2'b00,R [5:0]     3'b000,G [4:0]                     3'b000,B [4:0]
+                                              R [2:0], G [1], G [4:2], B [7]     B [6:3], G [0], B [2:0]
+           2                3'b000,R [4:0]    Y [7:0]                            C [7:0]
+                                              Y [5:0], C [9:8]                   C [7:0]
+           3                3'b000,R [4:0]    Cb [7:0]                           Cr [7:0]
+                                              R [3:0], G [5:2]                   G [1:0], B [5:0]
+           4                R [7:3], G [7:5]  R [4:0], G [5:3]                   G [2:0], B [4:0]
+                                              1'b0, R [4:0], G [4:3]             G [2:0], B [4:0]
+           5                8'h00             4'h0, R [7:4]                      R [3:0], G [7:4]
+                                              4'h0, G [3:0]                      B [7:0]
+           6                4'h0, Y [9:6]     7'h00, R [5]                       R [4:0], G [5,3]
+                                              7'h00, G [2]                       G [1:0], B [5:0]
+           7                Y [7:0]                                              R [4:0], G [5,3]
+                                              4'h0, R [7:4]                      G [2:0], B [4:0]
+           9                6'h00, R [5:4]    4'h0, G [4:2], B [7]               1'b0,R [4:0], G [4,3]
+                                                                                 G [2:0], B [4:0]
+           10 8'h00                           6'h00, Y [9:8]                     R [3], G [7:5], R [2:0], G [1]
+                                              6'h00, C [9:8]                     B [6:3], G [0], B [2:0]
+           11 8'h00                           4'h0, Y [7:4]                      Y [7:0]
+                                              4'h0, Cb [3:0]                     C [7:0]
+1      PA 0                                                                      Y [7:0]
+                                                                                 C [7:0]
+       PB                                                                        Y [3:0], Cb [7:4]
+                                                                                 Cr [7:0]
+       PA 1                                                                      R [7:0]
+                                                                                 G [7:0]
+       PB                                                                        B [7:0]
+                                                                                 Y [7:0]
+       PA 2                                                                      Cb [7:0]
+                                                                                 Cr [7:0]
+       PB
+
+       PA 3
+
+       PB
+
+       PA 4
+
+       PB
+
+       PA 5
+
+       PB
+
+       PA 6
+
+       PB
+
+       PA 7
+
+       PB
+
+2      PA 0
+
+       PB
+
+       PC
+
+       PA 7
+
+       PB
+
+       PC
+
+(PA, PB, PC represent the parts of one pixel data)
+
+IDF [3:0] describes the major input data format that CH7035B accepts. They are:
+  IDF = 0: 888 RGB input
+  IDF = 1: 666 RGB input
+  IDF = 2: 565 RGB input
+  IDF = 3: 555 RGB input
+  IDF = 4: special RGB input
+  IDF = 5: 8-bit YCbCr4: 2: 2 input
+  IDF = 6: 10-bit YCbCr4: 2: 2 input
+  IDF = 7: 8-bit YCbCr4: 4: 4 input
+  IDF = 9: Consecutive aligned 666 RGB input
+  IDF = 10: Consecutive aligned 565 RGB input
+  IDF = 11: Consecutive aligned 555 RGB input
+
+Table 2 above describes the 24-bit input data format under unitary mode. For multiplexed input, input data need to
+be de-multiplexed to unitary input first then this table can be applied. The Pixel Data bus represents a 12-bit or 8-bit
+multiplexed data stream, which contains either RGB or YCbCr formatted data. The input data rate is 2X the pixel
+rate, and each pair of Pn values (e.g.: PA and PB) will contains a complete pixel. (3X input has the similar feature)
+
+201-1000-032 Rev1.13 07/23/2013                                                                                  11
+CHRONTEL                                                                          CH7035B
+
+When the input is a YCbCr data stream the color-difference data will be transmitted at half the data rate of the
+luminance data, with the sequence being set as Cb, Y, Cr, Y, where Cb0, Y0, Cr0 refers to co-sited luminance and
+color-difference samples and the following Y1 byte refers to the next luminance sample, per ITU-R BT.656
+standards (the clock frequency is dependent upon the current mode, and is not 27MHz as specified in ITU-R
+BT.656). In YCbCr 4:2:2 with embedded sync mode, the hardware can detect the connection error and correct it
+automatically.
+
+2.2 Audio Input
+
+2.2.1     SPDIF Input
+
+The CH7035B supports 32k/2ch, 44.1kHz/2ch, 48kHz/2ch, 88.2kHz/2ch, 96kHz/2ch, 176.4kHz/2ch and
+192kHz/2ch SPDIF input, and maximum data width up to 20 bits (Refer to Figure 8 for SPDIF interface format).
+
+             Frame 191 Frame 0     1 block = 192 Frame        Frame 191 Frame 0
+                                  Frame 1
+
+          W            B          W                     M
+
+          Preamble Auxiliary                     LSB                       UVC P
+                                                 MSB
+       0     34               78  11 12                             27 28  31
+                                         16-bit of bitstream
+
+                                  Figure 8: SPDIF interface format
+
+The SPDIF input data is coded using the 'biphase-mark-code' (BMC), which is a kind of phase modulation.
+In this system, two zero-crossings of the signal mean a logical 1 and one zero-crossing means a logical 0.
+
+The first 4 bits of a 32-bit word (bits 0 through 3) form a preamble, which takes care of synchronization. This sync-
+pattern doesn't actually carry any data, but only equals four data bits in length. It also doesn't use the BMC, so bit
+patterns, which include more than two 0's or 1's in a row can occur (in fact, they always do).
+
+2.2.2     I2S Input
+
+I2S Bus (Inter-IC Sound [I2S]) is a serial bus designed for digital audio devices. An I2S bus design consists of three
+serial bus lines: a line with data channel [SD], a word select line [WS], and a clock line [SCK]. Data is transmitted
+two's complement, MSB first.
+
+The CH7035B acts as an I2S decoder which support following encode formats
+     1) Left -justified I2S mode, 16bits/20bits/24bit
+     2) Right -justified I2S mode, 16bits/20bits/24bit
+     3) Standard I2S mode, 16bits/20bits/24bit
+
+12                                                         201-1000-032 Rev1.13 07/23/2013
+CHRONTEL                                                                                                               CH7035B
+
+                   OLRCK                                     Channel A                       Channel B
+
+              Left
+            Justified OSCLK
+
+             (Out)
+
+                   SDOUT        MSB                                      LSB       MSB                  LSB       MSB
+
+                   OLRCK                                     Channel A                       Channel B
+
+             I2S   OSCLK
+            (Out)
+
+                   SDOUT                                                 LSB            MSB             LSB            MSB
+
+                                                        MSB
+
+                        OLRCK                                 Channel A                      Channel B
+
+             Right              MSB Extended MSB                              LSB  MSB Extended MSB          LSB
+            Justified OSCLK
+
+             (Out)
+                         SDOUT
+
+                                                             Figure 9: I2S interface format
+
+2.3 DVI Output
+
+The CH7035B DVI link includes three TMDS Data channels and a single TMDS Clock channel. The TMDS Clock
+channel constantly runs at the pixel rate of the transmitted video. During every cycle of the TMDS Clock channel,
+each of the three TMDS data channels transmits a 10-bit character. This 10-bit word is encoded using one of several
+different coding techniques.
+
+The input stream to the CH7035B's encoding logic contains video pixel, packet and control data. The packet data
+consists of audio and auxiliary data and associated error correction codes.
+
+These data items are processed in a variety of ways and are presented to the TMDS encoder as either 2 bits of
+control data, 4 bits of packet data or 8 bits of video data per TMDS channel. CH7035B encodes one of these data
+types or encodes a Guard Band character on any given clock cycle.
+
+The CH7035B allows any VESA format timing to be transmitted and displayed. To maximize interoperability
+between products, common DTV formats have been defined. Table 3 lists TMDS video formats the CH7035B
+supports (Refer to EIA/CEA861C for detailed timing information). Table 4 lists DVI formats the CH7035B
+supports. Table 5 lists the popular panel size for reference.
+
+Table 3: TMDS video formats the CH7035B supports
+
+Video code                      TV Format                                                            Pixel Frequency (MHz)
+1                                                                                                    25.175/25.200
+2&3                             640x480p@59.94/60                                                    27.000/27.027
+4                                                                                                    74.176/74.250
+5                               720x480p@59.94/60                                                    74.176/74.250
+6&7                                                                                                  27.000/27.027
+                                1280x720p@59.94/60
+8&9                                                                                                  27.000/27.027
+                                1920x1080i@59.94/60
+10&11                                                                                                54.000/54.054
+12                              720 (1440) x480i @59.94/60                                           148.352/148.500
+
+                                720 (1440) x Mode1
+
+                                240p@59.94/60                            Mode2
+
+                                                                         Mode2
+
+                                1440x480p@59.94/60
+
+                                1920x1080p@59.94/60
+
+201-1000-032 Rev1.13 07/23/2013                                                                                             13
+CHRONTEL                                                                              CH7035B
+
+13&14               720x576p@50                                      27.000
+15                                                                   74.250
+16                  1280x720p@50                                     74.250
+17&18                                                                27.000
+                    1920x1080i@50
+19&20                                                                27.000
+                    720 (1440) x 576i @50
+21&22                                                                54.000
+23                                                Mode1              148.500
+24                                                                   74.176/74.250
+25                                                Mode2              74.250
+26                                                                   74.176/74.250
+27                  720 (1440) x288p @50          Mode3              72.00
+28                                                                   148.500
+29                                                Mode2              148.500
+30,31                                                                54.000
+32,33                                             Mode3              54.000
+34                                                                   148.352/148.500
+35                  1440x576p@50                                     148.352/148.500
+36,37                                                                54.000/54.054
+38,39               1920x1080p@50                                    54.000/54.054
+40,41                                                                108.000
+42,43               1920x1080p@23.97/24                              108.000
+44,45                                                                108.000/108.108
+46,47               1920x1080p@25                                    108.000/108.108
+
+                    1920x1080p@29.97/30
+
+                    1920x1080i (1250 total) @ 50Hz
+
+                    1920x1080i @ 100Hz
+
+                    1280x720p @ 100Hz
+
+                    720x576p @ 100Hz
+
+                    720 (1440) x576i @ 100Hz
+
+                    1920x1080i @ 119.88/120Hz
+
+                    1280x720p @ 119.88/120Hz
+
+                    720x480p @ 119.88/120Hz
+
+                    720 (1440) x480i @ 119.88/120Hz
+
+                    720X576p @ 200Hz
+
+                    720 (1440) x 576i @ 200Hz
+
+                    720x480p @ 239.76/240Hz
+
+                    720 (1440) x480i @ 239.76/240Hz
+
+Table 4: DVI output formats the CH7035B supports
+
+Graphics    Active  Aspect Pixel Aspect Refresh          Rate Input  Pixel DVI Frequency
+Resolution  Ratio
+720x400     4:3     Ratio                         (Hz)       Frequency (MHz) (Mbits/Sec)
+640x400     8:5
+640x480     4:3     1.35:1.00                     <85        <35.5   <355
+800x600     4:3
+1024x768    4:3     1:1                           <85        <31.5   <315
+1280x720    16:9
+1280x768    15:9    1:1                           <85        <36     <360
+1280x1024   4:3
+1366x768    16:9    1:1                           <85        <57     <570
+1360x1024   4:3
+1400x1050   4:3     1:1                           <85        <95     <950
+1600x1200   4:3
+                    1:1                           <85        <110    <1100
+
+                    1:1                           <85        <119    <1190
+
+                    1:1                           <85        <158    <1580
+
+                    1:1                           <85        <140    <1400
+
+                    1:1                           <85        <145    <1450
+
+                    1:1                           <85        <156    <1560
+
+                    1:1                           <85        <165    <1650
+
+                                   Table 5: Popular panel size
+
+                    UXGA                          1600x1200
+                    SXGA+                         1400x1050
+                                                  1360x1024
+                    SXGA                          1280x1024
+                                                  1280x960
+                    XGA                           1024x768
+
+14                                                           201-1000-032 Rev1.13 07/23/2013
+CHRONTEL                                                          CH7035B
+
+2.4 EDID Buffer
+
+EDID buffer function is that video (audio) source can catch the EDID data through the CH7035B, not directly from
+the panel. When video (audio) source want to get some block of EDID data, it sends the block number and the
+interrupt to the CH7035B. When received the right interrupt from the CH7035B, video (audio) source can get the
+right data from the defined registers.
+
+The CH7035B can buffer 16 bytes EDID data for one transaction. If the source device wants to read more EDID
+data, it has to take the transaction for many times.
+
+2.5 Testing Functions and Power Down Mode
+
+2.5.1  Test Pattern Select
+
+Setting TSTP [3:0] of 7Fh on the first page of register map can select different video patterns that go through
+datapath, according to the following table. TEST (bit4 of 7Fh on the first page) has to be 1 to enable test mode.
+TSYNC is to select which sync will be used internally generated sync or external input sync.
+
+          TSTP [3:0]             Table 6: Test Pattern Selection
+          0
+          1                      Test pattern
+          2                      External data
+          3                      White
+          4                      Vertical ramp
+          7                      Horizontal ramp
+                                 Color bar
+                                 Production test pattern
+
+2.5.2  SDRAM Power Down
+
+SDRAM has two kinds of power down modes. One is power down mode, the other is deep power down mode. For
+power down mode, all data contents will be held in the bank. For deep power down mode, a command is required to
+issued. There is a bit called MEMPD in register map. It can be used to enable the deep power mode. During deep
+power mode, all the data in memory banks will be lost, and the SDRAM leakage current is less than 1µA. A very
+important thing required to be noted here is that not all the SDRAM parts support either power down or
+deep power down mode. In these cases, even CH7035B enters into power down, the leakage current is still large (>
+100µA). In deep power down mode, the current consumption of SDRAM is less than 10µA. ( This leakage current is
+primarily derived from the SDRAM die.)
+
+201-1000-032 Rev1.13 07/23/2013                                   15
+CHRONTEL                                                                                 CH7035B
+
+3.0REGISTER CONTROL
+
+The CH7033B is controlled via a serial control port. The CH7033B address is 7'h76.Below is Serial port device
+
+address(7bi t address +R/W bit):
+
+        B7           B6            B5            B4           B3        B2           B1           B0
+
+        1             1            1             0            1         1            0            R/W
+
+The device should retain all register values during power down modes.
+
+3.1 Control Registers Map
+
+Table 7: Serial Port Register Map
+
+Page 1     Bit 7         Bit 6         Bit 5        Bit 4     Bit 3     Bit 2           Bit 1     Bit 0
+ REG       Reserved      Reserved      Reserved     Reserved  Reserved  PG [2]          PG [1]    PG [0]
+ 03h       Reserved      Reserved      FPD          Reserved  Reserved  Reserved        Reserved  Reserved
+ 04h       DPD           GCKOFF        TV_BP        SCLPD     SDPD      Reserved        Reserved  DVI_PD
+ 09h       MEMINIT       Reserved      MEMPD        Reserved  Reserved  Reserved        Reserved  MCU_PD
+ 0Ah       MPUEN         HTI [11]      HTI [10]     HTI [9]   HTI [8]   HAI [10]        HAI [9]   HAI [8]
+ 0Bh       HAI [7]       HAI [6]       HAI [5]      HAI [4]   HAI [3]   HAI [2]         HAI [1]   HAI [0]
+ 0Ch       HTI [7]       HTI [6]       HTI [5]      HTI [4]   HTI [3]   HTI [2]         HTI [1]   HTI [0]
+ 0Dh       Reserved      DES           HWI [10]     HWI [9]   HWI [8]   HOI [10]        HOI [9]   HOI [8]
+ 0Eh       HOI [7]       HOI [6]       HOI [5]      HOI [4]   HOI [3]   HOI [2]         HOI [1]   HOI [0]
+ 0Fh       HWI [7]       HWI [6]       HWI [5]      HWI [4]   HWI [3]   HWI [2]         HWI [1]   HWI [0]
+ 10h       ITALIGN       Reserved      VTI [10]     VTI [9]   VTI [8]   VAI [10]        VAI [9]   VAI [8]
+ 11h       VAI [7]       VAI [6]       VAI [5]      VAI [4]   VAI [3]   VAI [2]         VAI [1]   VAI [0]
+ 12h       VTI [7]       VTI [6]       VTI [5]      VTI [4]   VTI [3]   VTI [2]         VTI [1]   VTI [0]
+ 13h       SWP_PAP
+           B             SWP_YC VWI [10]            VWI [9]   VWI [8]   VOI [10]        VOI [9]   VOI [8]
+ 14h       VOI [7]
+           VWI [7]       VOI [6] VOI [5]            VOI [4]   VOI [3]   VOI [2]         VOI [1]   VOI [0]
+ 15h                     VWI [6] VWI [5]            VWI [4]   VWI [3]   VWI [2]         VWI [1]   VWI [0]
+ 16h                                                REVERS    POS3X                     MULTI     MULTI
+                                                    E         [1]       POS3X [0]       [1]       [0]
+17h INTLACE AH_LB HIGH                                                                  SWAP
+                                                    IDF [0]   Reserved  SWAP [2]        [1]       SWAP [0]
+18h IDF [3]              IDF [2] IDF [1]                                                GCLKFR
+                                                    VPO_I                               EQ [17]   GCLKFR
+ 19h       Reserved      Reserved      HPO_I                  DEPO_I Reserved           GCLKFR    EQ [16]
+                                                    GCLKFR                                        GCLKFR
+ 1Ah       GCLKFRE       GCLKFR        GCLKFR        EQ [12]  GCLKFR    GCLKFRE          EQ [9]
+              Q [15]      EQ [14]       EQ [13]     GCLKFR     EQ [11]     Q [10]       GCLKFR      EQ [8]
+ 1Bh                     GCLKFR        GCLKFR         EQ [4]  GCLKFR                              GCLKFR
+           GCLKFRE         EQ [6]        EQ [5]     CRYSFR      EQ [3]  GCLKFRE          EQ [1]
+ 1Ch           Q [7]     CRYSFR        CRYSFR        EQ [12]  CRYSFR        Q [2]       CRYSFR      EQ [0]
+                          EQ [14]       EQ [13]     CRYSFR     EQ [11]                   E Q [9]  CRYSFRE
+ 1Dh       CRYSFRE       CRYSFR        CRYSFR         EQ [4]  CRYSFR    CRYSFRE         CRYSFR
+              Q [15]      EQ [6]         EQ [5]                 EQ [3]     Q [10]                    Q [8]
+ 1Eh                     I2S_SPDI                   Reserved  I2S_LEN                    EQ [1]   CRYSFRE
+ 1Fh       CRYSFRE       FB            INTLC                  GTH [1]   CRYSFRE         I2SFMT
+ 20h           Q [7]     HTO [11]                   HTO [9]   HTO [8]       Q [2]       [1]          Q [0]
+ 21h                     HAO [6]       HTO [10]     HAO [4]   HAO [3]                   HAO [9]   I2SFMT
+ 25h       Reserved      HTO [6]       HAO [5]      HTO [4]   HTO [3]   I2S_LENG        HAO [1]   [0]
+ 26h                                   HTO [5]      VTO [9]   VTO [8]   TH [0]          HTO [1]   HAO [8]
+ 27h       Reserved      Reserved      VTO [10]     VAO [4]   VAO [3]   HAO [10]        VAO [9]   HAO [0]
+ 2Dh       HAO [7]                     VAO [5]      VTO [4]   VTO [3]   HAO [2]         VAO [1]   HTO [0]
+ 2Eh       HTO [7]       VAO [6]       VTO [5]      ROTATE    YC2RGB    HTO [2]         VTO [1]   VAO [8]
+16         Reserved      VTO [6]       ROTATE       [0]       _SEL      VAO [10]        CSSEL[1   VAO [0]
+           VAO [7]                     [1]          HPO_O     VPO_O     VAO [2]         ]         VTO [0]
+           VTO [7]       Reserved      DEPO_O                           VTO [2]         TE [1]
+                                                                                                  CSSEL[0]
+           Reserved      VFLIP                                          CSSEL[2]        Rev1.13
+                                                                                                  TE [0]
+           HFLIP                                                        TE [2]
+                                                                                                   07/23/2013
+                                                                       201-1000-032
+CHRONTEL                                                                       CH7035B
+
+39h VP [11]       VP [10] VP [9] VP [8] HP [11] HP [10]              HP [9] HP [8]
+
+3Ah HP [7]        HP [6] HP [5] HP [4] HP [3] HP [2]                 HP [1] HP [0]
+
+3Bh VP [7]        VP [6] VP [5] VP [4] VP [3] VP [2]                 VP [1] VP [0]
+
+54h Reserved      Reserved  HWO_      HWO_      HWO_      HOO_ [10]  HOO_       HOO_ [8]
+                            [10]      [9]       [8]                  [9]
+
+55h HOO_ [7]      HOO_ [6] HOO_ [5] HOO_ [4] HOO_ [3] HOO_ [2]       HOO_       HOO_ [0]
+                                                                     [1]
+
+56h     HWO_ [7]  HWO_      HWO_      HWO_      HWO_      HWO_ [2]   HWO_       HWO_ [0]
+                  [6]       [5]       [4]       [3]                  [1]
+
+57h Reserved      Reserved  VWO_      VWO_      VWO_      VOO_ [10]  VOO_       VOO_ [8]
+                            [10]      [9]       [8]                  [9]
+
+58h VOO_ [7]      VOO_ [6] VOO_ [5] VOO_ [4] VOO_ [3] VOO_ [2]       VOO_       VOO_ [0]
+                                                                     [1]
+
+59h     VWO_ [7]  VWO_      VWO_      VWO_      VWO_      VWO_ [2]   VWO_       VWO_ [0]
+                  [6]       [5]       [4]       [3]                  [1]
+
+69h Reserved      Reserved  Reserved  Reserved  Reserved  VFFSPP[2]  VFFSPP[1]  VFFSPP[0
+                                                                                ]
+
+7Fh Reserved Reserved TSYNC TEST                TSTP [3]  TSTP [2]   TSTP [1]   TSTP [0]
+
+Page 2  Bit 7     Bit 6     Bit 5     Bit 4     Bit 3     Bit 2      Bit 1      Bit 0
+ REG    Reserved  Reserved  Reserved  Reserved  Reserved  PG [2]     PG [1]     PG [0]
+ 03h    DIFFEN    Reserved  Reserved  Reserved  Reserved  Reserved   Reserved   Reserved
+ 09h    VRTM[1]   VRTM[0]   Reserved  Reserved  Reserved  Reserved   Reserved   Reserved
+ 12h                                            SPDIF_    SPDIF_SE
+ 1Ah    Reserved  Reserved Reserved   Reserved  MODE      L          Reserved   Reserved
+                                                HAO_S     HAO_SCL
+ 1Bh    HAO_SCL   HAO_SCL   HAO_S     HAO_S     CL [6]    [5]        HAO_SCL    HAO_SC
+        [10]      [9]       CL [8]    CL [7]    SCAN_E    HAO_SCL    [4]        L [3]
+ 1Ch    VAO_SCL   VAO_SCL   VAO_S     MIN_V     N         [2]        HAO_SCL    HAO_SC
+        [2]       [1]       CL[0]     AL[5]     VAO_S     VAO_SCL    [1]        L[0]
+ 1Dh    VAO_SCL   VAO_SCL   VAO_S     VAO_S     CL[6]     [5]        VAO_SCL    VAO_SC
+        [10]      [9]       CL[8]     CL[7]                          [4]        L[3]
+ 22h    I2S_MSB_                                Reserved  Reserved
+ 24h    INV       Reserved Reserved   Reserved                       Reserved   Reserved
+ 4Fh    Reserved                                Reserved  Reserved
+ 63h    MULTID    Reserved  VSP       HSP                            Reserved   Reserved
+        ATA[1]    MULTIDA   Reserved            Reserved  Reserved
+        Reserved  TA[0]     Reserved  Reserved                       Reserved   Reserved
+                  Reserved                      Reserved  Reserved
+                                      Reserved                       DEP        Reserved
+
+Page3             Bit 6     Bit 5     Bit 4     Bit 3     Bit 2      Bit 1      Bit 0
+REG Bit 7         Reserved  Reserved  Reserved  Reserved  PG[2]      PG[1]      PG[0]
+03h Reserved                                              IRQ_FM     IRQ_FMT    DSGEN_P
+                  Reserved  Reserved  Reserved  Reserved  T[1]       [0]        D
+27h Reserved
+
+Page 4  Bit 7     Bit 6     Bit 5     Bit 4     Bit 3     Bit 2      Bit 1      Bit 0
+        Reserved  Reserved  Reserved  Reserved  Reserved  PG[2]      PG[1]      PG[0]
+ REG    DID [7]   DID [6]   DID [5]   DID [4]   DID [3]   DID [2]    DID [1]    DID [0]
+ 03h    Reserved  Reserved  Reserved  Reserved  VID [3]   VID [2]    VID [1]    VID [0]
+ 50h    Reserved  Reserved  Reserved  Reserved  Reserved  Reserved   RESETIB    RESETDB
+ 51h    Reserved  Reserved  HPD_PD    Reserved  Reserved  Reserved   DIV4_PD    Reserved
+ 52h
+ 61h
+
+201-1000-032 Rev1.13 07/23/2013                                                           17
+CHRONTEL                                                                                              CH7035B
+
+3.2 Register Descriptions
+
+Note: The address R1_XXH means this register is in the Page 1.
+
+Page Selection Register                                                                 Address: R1_03h
+
+BIT:   7     6                       5         4                3         2             1             0
+                                     Reserved  Reserved         Reserved  PG[2]
+SYMBOL: Reserved Reserved            R/W       R/W              R/W       R/W           PG[1]         PG[0]
+                                     0         0                0         0
+TYPE:  R/W   R/W                                                                        R/W           R/W
+
+DEFAULT: 0   0                                                                          0             0
+
+PG ( bit 2-0 ) is for page selection. This register is physically the same for both page 1 - page 4.
+          0: page 1
+          1: page 2
+          3: page 3
+          4: page 4
+
+Power State Register 1                                                                  Address: R1_04h
+
+BIT:   7     6                       5         4                3         2             1             0
+                                               Reserved         Reserved  Reserved
+SYMBOL: Reserved Reserved FPD                  R/W              R/W       R/W           Reserved Reserved
+                                               0                0         0
+TYPE:  R/W   R/W                     R/W                                                R/W           R/W
+
+DEFAULT: 0   0                       0                                                  0             0
+
+FPD : Full Power Down ,active high.
+
+Power State Register 3                                                                  Address: R1_09h
+
+BIT:   7     6                       5         4                3         2             1             0
+                                     TV_BP     SCLPD            SDPD      Reserved
+SYMBOL: DPD  GCKOFF                  R/W       R/W              R/W       R/W           Reserved DVI_PD
+                                     0         1                1         1
+TYPE:  R/W   R/W                                                                        R/W           R/W
+
+DEFAULT: 0   0                                                                          1             1
+
+DPD is power down control for digital path. When DPD is "1", digital path is powered down.
+
+GCKOFF is to freeze image on DVI output. Set "1" to freeze and "0" to release.
+
+TV_BP : Bypass scaler enable.
+
+SCLPD : Scaler and SDRAM block power down signal ,active high.
+
+SDPD is power down control for SDRAM and its control logic. When high, SDRAM and its control logic is
+powered down.
+
+DVI_PD : DVI block power down signal ,active high.
+
+Power State Register 4                                                                  Address: R1_0Ah
+
+BIT:   7     6                       5         4                3         2             1             0
+                                     MEMPD     STOP             Reserved  Reserved
+SYMBOL: MEMINIT Reserved                                                                Reserved MCU_PD
+                                     R/W       R/W
+TYPE:  R/W   R/W                     0         1                R/W       R/W           R/W           R/W
+
+DEFAULT: 1   0                                                  1         1             0             0
+
+MEMINIT is to set SDRAM in initialization state. Once it goes low, initialization end.
+
+18                                                                   201-1000-032       Rev1.13       07/23/2013
+CHRONTEL                                                                                       CH7035B
+
+MEMPD is the memory power down enable bit. Once it's high and then set PDMIO to 1, SDRAM will enter into
+deep power down mode.
+
+STOP : 0: SDRAM start to read ,1: SDRAM stop read.
+
+MCU_PD : MCU block power down signal ,active high.
+
+Input timing Register 1                                                                  Address: R1_0Bh
+
+BIT:   7    6            5                  4       3       2                             1    0
+                         HTI[10]            HTI[9]  HTI[8]  HAI[10]
+SYMBOL: MPUEN HTI[11]    R/W                R/W     R/W     R/W                           HAI[9] HAI[8]
+                         0                  1       1       0
+TYPE:  R/W  R/W                                                                           R/W  R/W
+
+DEFAULT: 0  0                                                                             1    0
+
+MPUEN : MPU interface enable. Active high.
+
+HTI[11:8] combine with HTI[7:0] to define HTI[11:0], the Input Horizontal Total Pixels.
+
+HAI[10:8] combine with HAI[7:0] to define HAI[10:0], the Input Horizontal Active Pixels.
+
+Input timing Register 2                                                                  Address: R1_0Ch
+
+BIT:   7    6            5                  4       3       2                             1    0
+                         HAI[5]             HAI[4]  HAI[3]  HAI[2]
+SYMBOL: HAI[7] HAI[6]    R/W                R/W     R/W     R/W                           HAI[1] HAI[0]
+                         0                  0       0       0
+TYPE:  R/W  R/W                                                                           R/W  R/W
+
+DEFAULT: 1  0                                                                             0    0
+
+HAI[7:0] combine with HAI[10:8] to define HAI[10:0], the Input Horizontal Active Pixels.
+
+Input timing Register 3                                                                  Address: R1_0Dh
+
+BIT:   7    6            5                  4       3       2                             1    0
+                         HTI[5]             HTI[4]  HTI[3]  HTI[2]
+SYMBOL: HTI[7] HTI[6]    R/W                R/W     R/W     R/W                           HTI[1] HTI[0]
+                         1                  0       0       0
+TYPE:  R/W  R/W                                                                           R/W  R/W
+
+DEFAULT: 0  0                                                                             0    0
+
+HTI[7:0] combine with HTI[11:8] to define HTI[11:0], the Input Horizontal Total Pixels.
+
+Input timing Register 4                                                                   Address: R1_0Eh
+
+BIT:   7    6            5                  4       3       2                             1    0
+                                                    HWI[8]  HOI[10]
+SYMBOL: Reserved DES     HWI[10] HWI[9]                                                   HOI[9] HOI[8]
+
+TYPE:  R/W  R/W          R/W                R/W     R/W     R/W                           R/W  R/W
+
+DEFAULT: 0  0            0                  0       0       0                             0    0
+
+DES : is embedded sync selection signal. If the sync information is embedded into input data, this bit will be high.
+HWI[10:8] of HWI[10:0] define the input horizontal sync pulse width (unit: pixel).
+HOI[10:8] combine with HOI[7:0] to define HOI[10:0], the Input Horizontal Sync Offset.
+
+201-1000-032 Rev1.13 07/23/2013                                                                                       19
+CHRONTEL                                                                                     CH7035B
+
+Input timing Register 5                                                                 Address: R1_0Fh
+
+BIT:   7    6             5        4       3       2                                    1    0
+                          HOI[5]   HOI[4]  HOI[3]  HOI[2]
+SYMBOL: HOI[7] HOI[6]     R/W      R/W     R/W     R/W                                  HOI[1] HOI[0]
+                          0        1       0       0
+TYPE:  R/W  R/W                                                                         R/W  R/W
+
+DEFAULT: 0  0                                                                           0    0
+
+HOI[7:0] combine with HOI[10:8] to define HOI[10:0], the Input Horizontal Sync Offset.
+
+Input timing Register 6                                                                 Address: R1_10h
+
+BIT:   7    6             5        4       3       2                                    1    0
+                          HWI[5]   HWI[4]  HWI[3]  HWI[2]
+SYMBOL: HWI[7] HWI[6]     R/W      R/W     R/W     R/W                                  HWI[1] HWI[0]
+                          1        0       0       0
+TYPE:  R/W  R/W                                                                         R/W  R/W
+
+DEFAULT: 0  1                                                                           0    0
+
+HWI[7:0] OF HWI[10:0] define the input horizontal sync pulse width (unit: pixel).
+
+Input timing Register 7                                                                 Address: R1_11h
+
+BIT:   7    6             5        4       3       2                                    1    0
+                          VTI[10]  VTI[9]  VTI[8]  VAI[10]
+SYMBOL: ITALIGN Reserved  R/W      R/W     R/W     R/W                                  VAI[9] VAI[8]
+                          0        1       0       0
+TYPE:  R/W  R/W                                                                         R/W  R/W
+
+DEFAULT: 0  0                                                                           0    1
+
+ITALIGN: enable sync align function for interlace input mode. Active high. 0: not sync align for interlace input.
+
+VTI[10:8] combine with VTI[7:0] to define VTI[10:0], the Input Vertical Total Pixels.
+
+VAI[10:8] combine with VAI[7:0] to define VAI[10:0], the Input Vertical Active Pixels.
+
+Input timing Register 8                                                                 Address: R1_12h
+
+BIT:   7    6             5        4       3       2                                    1    0
+                          VAI[5]   VAI[4]  VAI[3]  VAI[2]
+SYMBOL: VAI[7] VAI[6]     R/W      R/W     R/W     R/W                                  VAI[1] VAI[0]
+                          1        0       0       0
+TYPE:  R/W  R/W                                                                         R/W  R/W
+
+DEFAULT: 1  1                                                                           0    0
+
+VAI[7:0] combine with VAI[10:8] to define VAI[10:0], the Input Vertical Active Pixels.
+
+Input timing Register 9                                                                 Address: R1_13h
+
+BIT:   7    6             5        4       3       2                                    1    0
+                          VTI[5]   VTI[4]  VTI[3]  VTI[2]
+SYMBOL: VTI[7] VTI[6]     R/W      R/W     R/W     R/W                                  VTI[1] VTI[0]
+                          0        0       1       1
+TYPE:  R/W  R/W                                                                         R/W  R/W
+
+DEFAULT: 0  0                                                                           0    1
+
+VTI[7:0] combine with VTI[10:8] to define VTI[10:0], the Input Vertical Total Pixels.
+
+Input timing Register 10                                                                Address: R1_14h
+
+BIT:   7    6             5        4       3       2                                    1    0
+                          VWI[10]  VWI[9]
+SYMBOL: SWP_PAPB SWP_YC   R/W      R/W     VWI[8] VOI[10]                               VOI[9] VOI[8]
+
+TYPE:  R/W  R/W                            R/W     R/W                                  R/W  R/W
+
+20                                              201-1000-032                            Rev1.13 07/23/2013
+CHRONTEL                                                                                         CH7035B
+
+DEFAULT: 0     0              0                    0       0                 0            0        0
+
+SWP_PAPB (bit 3) is to select in 2x multiplexed input mode P0a is first or P0b is first.
+
+SWP_YC (bit 4) is to swap the YC signal under BT656 input format.
+
+VWI[10:8] OF VWI[10:0] define the input vertical sync pulse width (unit: line).
+
+VOI[10:8] combine with VOI[7:0] to define VOI[10:0], the Input Vertical Sync Offset.
+
+Input timing Register 11                                                                  Address: R1_15h
+
+BIT:   7       6              5                    4       3                 2            1        0
+                              VOI[5]               VOI[4]  VOI[3]            VOI[2]
+SYMBOL: VOI[7] VOI[6]         R/W                  R/W     R/W               R/W          VOI[1] VOI[0]
+                              0                    0       1                 0
+TYPE:  R/W     R/W                                                                        R/W      R/W
+
+DEFAULT: 0     0                                                                          1        0
+
+VOI[7:0] combine with VOI[10:8] to define VOI[10:0], the Input Vertical Sync Offset.
+
+Input timing Register 12                                                                  Address: R1_16h
+
+BIT:   7       6              5                    4       3                 2            1        0
+                              VWI[5]               VWI[4]  VWI[3]            VWI[2]
+SYMBOL: VWI[7] VWI[6]         R/W                  R/W     R/W               R/W          VWI[1] VWI[0]
+                              0                    0       0                 0
+TYPE:  R/W     R/W                                                                        R/W      R/W
+
+DEFAULT: 0     0                                                                          1        0
+
+VWI[7:0] OF VWI[10:0] define the input vertical sync pulse width (unit: line).
+
+Input data format Register 1                                                              Address: R1_17h
+
+BIT:        7  6              5                    4       3                 2            1        0
+
+SYMBOL: INTLACE AH_LB HIGH                         REVERSE POS3X[1] POS3X[0] MULTI[1] MULTI[0]
+
+TYPE:       R/W R/W           R/W                  R/W     R/W               R/W          R/W      R/W
+
+DEFAULT: 0     0              0                    0       0                 0            0        0
+
+INTLACE : Active high, interlace input indicator.
+
+AH_LB : Multiplexed input is aligned to higher bits or lower bits 0: lower bits 1: higher bits.
+
+HIGH: 1: input data is using higher bits 0: input data is using lower bits.
+
+REVERSE : 1: Changes R[7:0] to R[0:7], G[7:0] to G[0:7], B[7:0] to B[0:7]
+               0: keep R[7:0],G[7:0],B[7:0].
+
+POS3X[1:0] : Input data position under 3x mode. 0: using lower 8 bits 1: using middle 8 bits 2: using higher 8
+bits.
+
+MULTI[1:0] : Multiplexed input indicator: 0: non-multiplexed 1: 2x multiplexed 2: 3x multiplexed.
+
+Input data format Register 2                                                              Address: R1_18h
+
+BIT:   7       6              5                    4       3                 2            1        0
+                                                   IDF[0]  Reserved
+SYMBOL: IDF[3] IDF[2] IDF[1]                                                 SWAP[2] SWAP[1] SWAP[0]
+
+201-1000-032 Rev1.13 07/23/2013                                                                                 21
+CHRONTEL                                                                      CH7035B
+
+TYPE:    R/W    R/W                    R/W     R/W    R/W     R/W       R/W                 R/W
+
+DEFAULT: 0      0                      0       0      0       0         0                   0
+
+IDF[3:0] : Input data format
+  IDF = 0: 888 RGB input
+  IDF = 1: 666 RGB input
+  IDF = 2: 565 RGB input
+  IDF = 3: 555 RGB input
+  IDF = 4: special RGB input
+  IDF = 5: 8-bit YCbCr4: 2: 2 input
+  IDF = 6: 10-bit YCbCr4: 2: 2 input
+  IDF = 7: 8-bit YCbCr4: 4: 4 input
+  IDF = 9: Consecutive aligned 666 RGB input
+  IDF = 10: Consecutive aligned 565 RGB input
+  IDF = 11: Consecutive aligned 555 RGB input
+
+SWAP[2:0] : Swap the input data order 0: R G B 1: R B G 2: G R B3: G B R 4: B R G 5: B G R
+
+Input Sync and DE Polarity Register                                     Address: R1_19h
+
+BIT:     7      6                      5       4      3       2         1                   0
+                                                      DEPO_I  Reserved
+SYMBOL: Reserved Reserved HPO_I VPO_I                 R/W     R/W       GCLKFREQ[ GCLKFREQ[
+                                                      1       1
+                                                                        17]                 16]
+
+TYPE:    R/W    R/W                    R/W     R/W                      R/W                 R/W
+
+DEFAULT: 1      1                      1       1                        0                   0
+
+HPO_I : Input horizontal sync polarity.
+
+VPO_I : Input vertical sync polarity.
+
+DEPO_I : Input data enable polarity.
+GCLKFREQ[17:16] of GCLKFREQ[17:0] ] : GCLK frequency.
+
+GCLK Frequency Register 1                                               Address: R1_1Ah
+
+BIT:     7      6                      5       4      3       2         1                   0
+
+SYMBOL:  GCLKFRE GCLKFRE GCLKFRE GCLKFRE GCLKFRE GCLKFRE GCLKFRE GCLKFRE
+
+         Q[15]  Q[14]                  Q[13]   Q[12]  Q[11]   Q[10]     Q[9]                Q[8]
+
+TYPE:    R/W    R/W                    R/W     R/W    R/W     R/W       R/W                 R/W
+
+DEFAULT: 0      0                      0       0      0       0         0                   0
+
+GCLKFREQ[15:8] of GCLKFREQ[17:0] : GCLK frequency.
+
+For example: 50MHz, GCLKFREQ[17:0]=50000Khz.
+
+GCLK Frequency Register 2                                               Address: R1_1Bh
+
+BIT:     7      6                      5       4      3       2         1                   0
+
+SYMBOL:  GCLKFRE GCLKFRE GCLKFRE GCLKFRE GCLKFRE GCLKFRE GCLKFRE GCLKFRE
+
+         Q[7]   Q[6]                   Q[5]    Q[4]   Q[3]    Q[2]      Q[1]                Q[0]
+
+TYPE:    R/W    R/W                    R/W     R/W    R/W     R/W       R/W                 R/W
+
+DEFAULT: 0      0                      0       0      0       0         0                   0
+
+GCLKFREQ[7:0] of GCLKFREQ[17:0] : GCLK frequency.            201-1000-032 Rev1.13 07/23/2013
+22
+CHRONTEL                                                                                       CH7035B
+
+For example: 50MHz, GCLKFREQ[17:0]=50000Khz.
+
+Crystal Frequency Register 1                                                             Address: R1_1Ch
+
+BIT:     7        6          5        4         3                  2                     1                 0
+SYMBOL:
+TYPE:    CRYSFREQ[1 CRYSFREQ[1 CRYSFREQ[1 CRYSFREQ[1 CRYSFREQ[1 CRYSFREQ[1 CRYSFREQ[9 CRYSFREQ[8
+
+         5]       4]         3]       2]        1]                 0]                    ]                 ]
+
+         R/W      R/W        R/W      R/W       R/W                R/W                   R/W               R/W
+
+DEFAULT: 0        0          0        0         0                  0                     0                 0
+
+CRYSFREQ[15:8] of CRYSFREQ[15:0] : Crystal clock frequency.
+
+For example: 50MHz, CRYSFREQ [15:0]=50000Khz.
+
+Crystal Frequency Register 2                                                             Address: R1_1Dh
+
+BIT:     7        6          5        4         3                  2                     1                 0
+
+SYMBOL:  CRYSFRE CRYSFRE CRYSFRE CRYSFRE CRYSFRE CRYSFRE CRYSFRE CRYSFRE
+
+         Q[7]     Q[6]       Q[5]     Q[4]      Q[3]               Q[2]                  Q[1]              Q[0]
+
+TYPE:    R/W      R/W        R/W      R/W       R/W                R/W                   R/W               R/W
+
+DEFAULT: 0        0          0        0         0                  0                     0                 0
+
+CRYSFREQ[7:0] of CRYSFREQ[15:0] : Crystal clock frequency.
+
+For example: 50MHz, CRYSFREQ [15:0]=50000Khz.
+
+I2S Format Register                                                                      Address: R1_1Eh
+
+BIT:     7        6          5        4         3                  2                     1                 0
+                                      Reserved
+SYMBOL: Reserved  I2S_SPDIF  INTLC    R/W       I2S_LENG           I2S_LENG              I2SFMT[1]         I2SFMT[0]
+                  B                   0         TH[1]              TH[0]
+
+TYPE:    R/W      R/W        R/W                R/W                R/W                   R/W               R/W
+
+DEFAULT: 0        0          0                  0                  0                     0                 0
+
+I2S_SPDIFB : I2S or SPDIF audio data select signal 1: I2S 0:SPDIF
+
+INTLC : output is interlace or progressive indicator signal 1: interlace 0: progressive
+
+I2S_LENGTH[1:0] : I2Ss data bits indicator, 16/20/24bits 00: 16 bits, 01: 20bits, 10 :24bits,11 :reserve.
+
+I2SFMT[1:0] : I2S format (standard/left-adjust/right-adjust) 00: standard, 01:right-justified, 10:left-
+justified,11:reserve.
+
+Output timing Register 1                                                                 Address: R1_1Fh
+
+BIT:     7        6          5        4         3                  2                     1                 0
+                             HTO[10]  HTO[9]    HTO[8]             HAO[10]
+SYMBOL: Reserved HTO[11]     R/W      R/W       R/W                R/W                   HAO[9] HAO[8]
+                             0        1         1                  0
+TYPE:    R/W      R/W                                                                    R/W               R/W
+
+DEFAULT: 0        0                                                                      1                 0
+
+HTO[11:8] combine with HTO[7:0] to define HTO[11:0], the Output Horizontal Total Pixels.
+HAO[10:8] combine with HAO[7:0] to define HAO[10:0], the Output Horizontal Active Pixels.
+
+201-1000-032 Rev1.13 07/23/2013                                                                                  23
+CHRONTEL                                                                                     CH7035B
+
+Output timing Register 2                                                                Address: R1_20h
+
+BIT:   7    6              5          4          3          2                           1    0
+                           HAO[5]     HAO[4]     HAO[3]     HAO[2]
+SYMBOL: HAO[7] HAO[6]      R/W        R/W        R/W        R/W                         HAO[1] HAO[0]
+                           0          0          0          0
+TYPE:  R/W  R/W                                                                         R/W  R/W
+
+DEFAULT: 1  0                                                                           0    0
+
+HAO[7:0] combine with HAO[10:8] to define HAO[10:0], the Output Horizontal Active Pixels.
+
+Output timing Register 3                                                                Address: R1_21h
+
+BIT:   7    6              5          4          3          2                           1    0
+                           HTO[5]     HTO[4]     HTO[3]     HTO[2]
+SYMBOL: HTO[7] HTO[6]      R/W        R/W        R/W        R/W                         HTO[1] HTO[0]
+                           1          0          0          0
+TYPE:  R/W  R/W                                                                         R/W  R/W
+
+DEFAULT 0   0                                                                           0    0
+
+HTO[7:0] combine with HTO[10:8] to define HTO[10:0], the Output Horizontal Total Pixels.
+
+Output timing Register 7                                                                Address: R1_25h
+
+BIT:   7    6              5          4          3          2                           1    0
+                           VTO[10]    VTO[9]     VTO[8]     VAO[10]
+SYMBOL: Reserved Reserved  R/W        R/W        R/W        R/W                         VAO[9] VAO[8]
+                           0          1          0          0
+TYPE:  R/W  R/W                                                                         R/W  R/W
+
+DEFAULT: 0  0                                                                           0    1
+
+VTO[10:8] combine with VTO[7:0] to define VTO[10:0], the Output Vertical Total Pixels.
+
+VAO[10:8] combine with VAO[7:0] to define VAO[10:0], the Output Vertical Active Pixels.
+
+Output timing Register 8                                                                Address: R1_26h
+
+BIT:   7    6              5          4          3          2         1                      0
+                           VAO[5]     VAO[4]     VAO[3]     VAO[2]
+SYMBOL: VAO[7] VAO[6]      R/W        R/W        R/W        R/W       VAO[1] VAO[0]
+                           1          0          0          0
+TYPE:  R/W  R/W                                                       R/W                    R/W
+
+DEFAULT: 1  1                                                         0                      0
+
+VAO[7:0] combine with VAO[10:8] to define VAO[10:0], the Output Vertical Active Pixels.
+
+Output timing Register 9                                                                Address: R1_27h
+
+BIT:   7    6              5          4          3          2                           1    0
+                           VTO[5]     VTO[4]     VTO[3]     VTO[2]
+SYMBOL: VTO[7] VTO[6]      R/W        R/W        R/W        R/W                         VTO[1] VTO[0]
+                           0          0          1          1
+TYPE: R/W   R/W                                                                         R/W  R/W
+
+DEFAULT: 0  0                                                                           0    1
+
+VTO[7:0] combine with VTO[10:8] to define VTO[10:0], the Output Vertical Total Pixels.
+
+SDRAM setting Register                                                Address: R1_2Dh
+
+BIT:   7    6              5          4          3          2         1                      0
+
+SYMBOL: Reserved Reserved  ROTATE[1]  ROTATE[0]  YC2RGB_SE  CSSEL[2]  CSSEL[1]               CSSEL[0]
+                                                 L
+
+24                                                  201-1000-032 Rev1.13 07/23/2013
+CHRONTEL                                                                                 CH7035B
+
+TYPE:  R/W     R/W                         R/W    R/W    R/W     R/W              R/W    R/W
+
+DEFAULT: 0     0                           0      0      0       0                0      0
+
+ROTATE[1:0] is the image rotation bit. When it is "00", no rotation; When it is "01", 90 degree rotation; When it is
+"10", 180 degree rotation; When it is "11", 270 degree rotation.
+
+YC2RGB_SEL: 1: use 601 YC to RGB conversion formula, 0: use 709 formula
+
+CSSEL[2:0] is to select the composite sync type.
+
+0: C sync=H sync XOR V sync ,
+1: C sync=H sync OR V sync,
+2: C sync=H sync AND V sync.
+
+Image rotation and flip Register                                                  Address: R1_2Eh
+
+BIT:   7       6                           5      4      3       2                1      0
+                                                  HPO_O  VPO_O   TE[2]
+SYMBOL: HFLIP VFLIP DEPO_O                        R/W    R/W     R/W              TE[1]  TE[0]
+                                                  1      1       0
+TYPE:  R/W     R/W                         R/W                                    R/W    R/W
+
+DEFAULT: 0     0                           1                                      0      0
+
+HFLIP (bit 2) is the horizontal flip bit.
+
+VFLIP (bit 3) is the vertical flip bit.
+DEPO_O is to indicate the polarity for output DE signal. When it is "1", the polarity of DE is high. Otherwise, the
+polarity is low.
+
+HPO_O is to indicate the polarity for output H signal. When it is "1", the polarity of H is high. Otherwise, the
+polarity is low.
+
+VPO_O is to indicate the polarity for output V signal. When it is "1", the polarity of V is high. Otherwise, the
+polarity is low.
+
+TE[2:0] : Gain for text enhancement
+
+Vertical/Horizontal position adjustment Register 1                                Address: R1_39h
+
+BIT:   7       6                           5      4      3       2                1      0
+                                                                 HP[10]
+SYMBOL: VP[11] VP[10] VP[9]                       VP[8]  HP[11]  R/W              HP[9]  HP[8]
+                                                                 0
+TYPE:  R/W     R/W                         R/W    R/W    R/W                      R/W    R/W
+
+DEFAULT: 1     0                           0      0      1                        0      0
+
+VP[11:8] combine with VP[7:0] to define VP[11:0], vertical position adjustment
+
+HP[11:8] combine with HP[7:0] to define HP[11:0], horizontal position adjustment
+
+Horizontal position adjustment Register 2                                         Address: R1_3Ah
+
+BIT:   7       6                           5      4      3       2                1      0
+                                                         HP[3]   HP[2]
+SYMBOL: HP[7]  HP[6]                       HP[5]  HP[4]  R/W     R/W              HP[1]  HP[0]
+                                                         0       0
+TYPE:  R/W     R/W                         R/W    R/W                             R/W    R/W
+
+DEFAULT: 0     0                           0      0                               0      0
+
+201-1000-032 Rev1.13 07/23/2013                                                                                   25
+CHRONTEL                                                                                 CH7035B
+
+HP[7:0] combine with HP[11:8] to define HP[11:0], horizontal position adjustment
+
+Vertical position adjustment Register 2                                           Address: R1_3Bh
+
+BIT:      7    6          5           4           3      2                        1             0
+
+SYMBOL: VP[7]  VP[6]      VP[5]       VP[4]       VP[3]  VP[2]                    VP[1]         VP[0]
+
+TYPE:     R/W  R/W        R/W         R/W         R/W    R/W                      R/W           R/W
+
+DEFAULT:
+
+VP[7:0] combine with VP[11:8] to define VP[11:0], vertical position adjustment
+
+Output Timing Register 1                                                          Address: R1_54h
+
+BIT:      7    6          5           4           3      2                        1             0
+
+SYMBOL: Reserved Reserved HWO_[10 HWO_[9 HWO_[8 HOO_[10 HOO_[9 HOO_[8
+
+TYPE:     R/W  R/W        R/W         R/W         R/W    R/W                      R/W           R/W
+
+DEFAULT: 1     0          0           0           0      0                        0             0
+
+HWO_[10:8] combine with HWO_[7:0] to define HWO_[10:0], the Output Horizontal Sync Width for DVI
+
+HOO_[10:8] combine with HOO_[7:0] to define HOO_[10:0], the Output Horizontal Sync Offset for DVI
+
+Output Timing Register 2                                                          Address: R1_55h
+
+BIT:      7    6             5           4           3   2                        1             0
+                             HOO_[5]     HOO_[4]
+SYMBOL: HOO_[7] HOO_[6]                              HOO_[3] HOO_[2] HOO_[1] HOO_[0]
+
+TYPE:     R/W  R/W           R/W         R/W         R/W R/W                      R/W           R/W
+
+DEFAULT: 0     0             0           1           0   0                        0             0
+
+HOO_[7:0] combine with HOO_[10:8] to define HOO_[10:0], the Output Horizontal Sync Offset for DVI
+
+Output Timing Register 3                                                          Address: R1_56h
+
+BIT:      7    6          5           4           3      2                        1             0
+
+SYMBOL: HWO_[7] HWO_[6] HWO_[5] HWO_[4] HWO_[3] HWO_[2] HWO_[1] HWO_[0]
+
+TYPE:     R/W  R/W        R/W         R/W         R/W    R/W                      R/W           R/W
+
+DEFAULT: 0     1          1           0           0      0                        0             0
+
+HWO_[7:0] combine with HWO_[10:8] to define HWO_[10:0], the Output Horizontal Sync Width for DVI.
+
+Output Timing Register 4                                                          Address: R1_57h
+
+BIT:      7    6          5           4           3      2                        1             0
+
+SYMBOL: Reserved Reserved VWO_[10] VWO_[9] VWO_[8] VOO_[10] VOO_[9] VOO_[8]
+
+TYPE:     R/W  R/W        R/W         R/W         R/W    R/W                      R/W           R/W
+
+DEFAULT: 0     0          0           0           0      0                        0             0
+
+VWO_[10:8] combine VWO_ [7:0] to define VWO_[10:0], the Output Vertical Sync Width for DVI.
+
+VOO_ [10:8] combine VOO_ [7:0] to define VOO_ [10:0], the Output Vertical Sync Offset for DVI.
+
+26                                                       201-1000-032 Rev1.13                      07/23/2013
+CHRONTEL                                                                                      CH7035B
+
+Output Timing Register 5                                                                 Address: R1_58h
+
+BIT:   7    6                    5                4         3           2                1      0
+
+SYMBOL: VOO_[7] VOO_[6] VOO_[5] VOO_[4] VOO_[3] VOO_[2] VOO_[1] VOO_[0]
+
+TYPE:  R/W  R/W                  R/W              R/W       R/W         R/W              R/W    R/W
+
+DEFAULT: 0  0                    0                0         1           0                1      0
+
+VOO_ [7:0] combine VOO_ [10:8] to define VOO_ [10:0], the Output Vertical Sync Offset for DVI.
+
+Output Timing Register 6                                                                 Address: R1_59h
+
+BIT:   7    6                    5                4         3           2                1      0
+
+SYMBOL: VWO_[7] VWO_[6] VWO_[5] VWO_[4] VWO_[3] VWO_[2] VWO_[1] VWO_[0]
+
+TYPE:  R/W  R/W                  R/W              R/W       R/W         R/W              R/W    R/W
+
+DEFAULT: 0  0                    0                0         0           0                1      0
+
+VWO_[7:0] combine VWO_ [10:8] to define VWO_[10:0], the Output Vertical Sync Width for DVI.
+
+Scaling Coefficients Register 3                                                          Address: R1_69h
+
+BIT:   7    6                    5                4         3           2                1      0
+                                                  Reserved  Reserved
+SYMBOL: Reserved Reserved Reserved                R/W       R/W         VFFSPP[2] VFFSPP[1] VFFSPP[0]
+                                                  0         0
+TYPE:  R/W  R/W                  R/W                                    R/W              R/W    R/W
+
+DEFAULT: 0  0                    1                                      1                0      0
+
+VFFSPP[2:0] :Adaptive Flicker Filter Control. Allowed values are 0 to 7. Larger setting has stronger De-flicker
+effect. When VFFSPP is 7, VFC1 and VFC2 are used.
+
+Test Pattern Register 3                                                                  Address: R1_7Fh
+
+BIT:   7    6                    5                4         3           2                1      0
+                                 TSYNC            TEST      TSTP[3]     TSTP[2]
+SYMBOL: Reserved Reserved        R/W              R/W       R/W         R/W              TSTP[1] TSTP[0]
+                                 0                0         0           0
+TYPE:  R/W  R/W                                                                          R/W    R/W
+
+DEFAULT: 0  0                                                                            0      0
+
+TSYNC : Test sync select0: select external input sync1: select self generated test sync
+
+TEST : Active high, test enable
+
+TSTP[3:0]: is to select different test patterns.
+
+            TSTP[3:0]               Table 8: TEST PATTERN
+                 0                                    Test pattern
+                 1                                   External data
+                 2                                       White
+                 3                                   Vertical ramp
+                 4
+                 7                                 Horizontal ramp
+                                                       Color bar
+
+                                               Production test pattern
+
+201-1000-032 Rev1.13 07/23/2013                                                                           27
+CHRONTEL                                                                                             CH7035B
+
+Below are the descriptions for registers of page 2.
+
+Page Selection Register                                                            Address: R2_03h
+
+BIT:      7      6         5                         4         3         2         1                 0
+                           Reserved                  Reserved  Reserved  PG[2]
+SYMBOL: Reserved Reserved  R/W                       R/W       R/W       R/W       PG[1]             PG[0]
+                           0                         0         0         1
+TYPE:     R/W    R/W                                                               R/W               R/W
+
+DEFAULT: 0       0                                                                 0                 0
+
+PG ( bit 2-0 ) is for page selection. This register is physically the same for both page 1- page 4.
+0: page 1
+1: page 2
+3: page 3
+4: page 4
+
+DIFFEN Register                                                                    Address: R2_09h
+
+BIT:      7      6         5                         4         3         2         1                 0
+                           Reserved                  Reserved  Reserved  Reserved
+SYMBOL: DIFFEN Reserved    R/W                       R/W       R/W       R/W       Reserved Reserved
+                           0                         0         0         1
+TYPE:     R/W    R/W                                                               R/W               R/W
+
+DEFAULT: 0       0                                                                 0                 0
+
+DIFFEN : IO differential mode enable. 0 for CMOS mode.
+
+PCLK/PCLKX Inversion Control Register                                              Address: R2_12h
+
+BIT:      7      6         5                         4         3         2         1                 0
+                                                               Reserved  Reserved
+SYMBOL: VRTM [1] VRTM [0] Reserved Reserved                    R/W       R/W       Reserved Reserved
+                                                               0         1
+TYPE:     R/W    R/W       R/W                       R/W                           R/W               R/W
+
+DEFAULT: 1       1         0                         1                             0                 1
+
+VRTM[1:0]: IO differential mode VREF trimming.
+
+VRTM1 VRTM0 VREF
+
+0      0       about 50% of VDDIO
+
+0      1       about 60% of VDDIO
+
+1      0       about 70% of VDDIO
+
+1      1       about 80% of VDDIO
+
+Termination Control Register                                                  Address: R2_1Ah
+
+BIT:      7      6         5                         4         3         2         1                 0
+                                                     Reserved
+SYMBOL: Reserved Reserved Reserved                   R/W       SPDIF_M   SPDIF_SE  Reserved          Reserved
+                                                     0         ODE       L
+
+TYPE:     R/W    R/W       R/W                                 R/W       R/W       R/W               R/W
+
+DEFAULT: 0       1         1                                   1         1         0                 0
+
+SPDIF_MODE : SPDIF mode select. 0 for differential mode, 1 for CMOS mode           Address: R2_1Bh
+SPDIF_SEL : SPDIF filter select, 0 for larger resistor
+
+HAO_SCL Control Register
+
+28                                                                  201-1000-032 Rev1.13 07/23/2013
+   CHRONTEL                                                                            CH7035B
+
+BIT:        7            6         5                4         3         2         1    0
+
+SYMBOL:     HAO_SCL[     HAO_SCL[ HAO_SCL[ HAO_SCL[ HAO_SCL[ HAO_SCL[ HAO_SCL[ HAO_SCL[
+            10]
+                         9]        8]               7]        6]        5]        4]   3]
+
+TYPE: R/W                R/W       R/W              R/W       R/W       R/W       R/W  R/W
+
+DEFAULT: 0               0         0                0         0         0         0    0
+
+HAO_SCL[10:3] combine with HAO_SCL [2:0] to define HWO[10:0], for underscan HAO
+
+VAO_SCL Control Register                                                          Address: R2_1Ch
+
+BIT:        7            6         5                4         3         2         1    0
+
+SYMBOL:     VAO_SCL[     VAO_SCL[  VAO_SCL[         Reserved  SCAN_EN   HAO_SCL[ HAO_SCL[ HAO_SCL[
+            2]           1]        0]
+                                                                        2]        1]   0]
+
+TYPE: R/W                R/W       R/W              R/W       R/W       R/W       R/W  R/W
+
+DEFAULT 0                0         0                0         0         0         0    0
+
+:
+
+VAO_SCL[2:0] combine with VAO_SCL [10:3] to define VAO_SCL [10:0], for underscan VAO
+
+SCAN_EN : Underscan enable. Active high.
+
+HAO_SCL[2:0] combine with HAO_SCL [10:8] to define HAO_SCL[10:0], for underscan HAO
+
+VAO_SCL Control Register                                                          Address: R2_1Dh
+
+BIT:        7            6         5                4         3         2         1    0
+
+SYMBOL:     VAO_SCL[     VAO_SCL[ VAO_SCL[ VAO_SCL[ VAO_SCL[ VAO_SCL[ VAO_SCL[ VAO_SCL[
+            10]
+                         9]        8]               7]        6]        5]        4]   3]
+
+TYPE: R/W                R/W       R/W              R/W       R/W       R/W       R/W  R/W
+
+DEFAULT 0                0         0                0         0         0         0    0
+
+:
+
+VAO_SCL[10:3] combine with VAO_SCL [2:0] to define VAO_SCL [10:0], for underscan VAO
+
+I2S Control Register 1                                                            Address: R2_22h
+
+   BIT:        7         6                5         4         3         2         1    0
+                                          Reserved  Reserved  Reserved  Reserved
+   SYMBOL:     I2S_MSB_  Reserved         R/W       R/W       R/W       R/W       Reserved Reserved
+               INV                        0         0         0         1
+
+   TYPE:       R/W       R/W                                                      R/W  R/W
+
+   DEFAULT: 0            0                                                        1    1
+
+I2S_MSB_INV : I2S data MSB invert or not select signal , Active high.
+
+CTS Control Register 1                                                            Address: R2_24h
+
+   BIT:        7         6                5         4         3         2         1    0
+
+   SYMBOL: Reserved Reserved VSP                    HSP       Reserved Reserved Reserved Reserved
+
+   TYPE:       R/W       R/W              R/W       R/W       R/W       R/W       R/W  R/W
+
+   DEFAULT: 1            0                1         1         0         1         1    0
+
+VSP : V-sync invert or not select signal
+
+201-1000-032 Rev1.13 07/23/2013                                                                      29
+CHRONTEL                                                                                              CH7035B
+
+HSP : H-sync invert or not select signal
+
+I2S Control Register 1                                                            Address: R2_4Fh
+
+BIT:     7        6                       5         4         3         2         1                   0
+                                                    Reserved  Reserved  Reserved
+SYMBOL:  MULTIDA  MULTIDA                 Reserved  R/W       R/W       R/W       Reserved Reserved
+         TA[1]    TA[0]                             0         0         0
+
+TYPE:    R/W      R/W                     R/W                                     R/W                 R/W
+
+DEFAULT: 0        0                       0                                       0                   0
+
+MULDATA[1:0] setting depend on I2S_LENGTH[1:0].
+
+I2S_LENGTH[1:0]  MULDATA[1:0]
+00               11
+01               10
+10               00
+
+Below are the descriptions for registers of the page 3
+
+Page Selection Register                                                           Address: R3_03h
+
+BIT:     7        6                       5         4         3         2         1                   0
+                                          Reserved  Reserved  Reserved  PG[2]
+SYMBOL: Reserved Reserved                 R/W       R/W       R/W       R/W       PG[1]               PG[0]
+                                          0         0         0         0
+TYPE:    R/W      R/W                                                             R/W                 R/W
+
+DEFAULT: 0        0                                                               1                   1
+
+PG ( bit 2-0 ) is for page selection. This register is physically the same for both page 1- page 4.
+0: page 1
+1: page 2
+3: page 3
+4: page 4
+
+IRQ Control Register                                                              Address: R3_27h
+
+BIT:     7        6                       5         4         3         2         1                   0
+                                          Reserved  Reserved  Reserved
+SYMBOL: Reserved Reserved                 R         R         R         IRQ_FMT[  IRQ_FMT[            Reserved
+                                          0         0         0         1]        0]
+
+TYPE:    R        R                                                     R/W       R/W                 R/W
+
+DEFAULT: 0        0                                                     0         0                   0
+
+IRQ_FMT[1:0]: Hardware interrupt format selection. `00':low active `01':high active `10':low pulse active
+11:high pulse active
+
+Below are the descriptions for registers of the page 4
+
+Page Selection Register                                                           Address: R4_03h
+
+BIT:     7        6                       5         4         3         2         1                   0
+                                          Reserved  Reserved  Reserved  PG[2]
+SYMBOL: Reserved Reserved                 R/W       R/W       R/W       R/W       PG[1]               PG[0]
+                                          0         0         0         1
+TYPE:    R/W      R/W                                                             R/W                 R/W
+
+DEFAULT: 0        0                                                               0                   0
+
+PG ( bit 2-0 ) is for page selection. This register is physically the same for both page 1 - page 4.
+
+30                                                            201-1000-032 Rev1.13                    07/23/2013
+CHRONTEL                                                                                        CH7035B
+
+       0: page 1
+       1: page 2
+       3: page 3
+       4: page 4
+
+Device ID Register                                                                         Address: R4_50h
+
+BIT:   7             6         5         4                             3         2         1    0
+                               DID [5]   DID [4]                       DID [3]   DID [2]
+SYMBOL: DID [7] DID [6]        R         R                             R         R         DID [1] DID [0]
+                               0         1                             x         1
+TYPE:  R             R                                                                     R    R
+
+DEFAULT: 0           1                                                                     1    0
+
+DID[7:0] is the device ID. It is read-only. 'x' is the bit not cared.
+
+Revision ID Register                                                                       Address: R4_51h
+
+BIT:   7             6         5         4                             3         2         1    0
+                               Reserved  Reserved                      VID [3]   VID [2]
+SYMBOL: Reserved Reserved      R/W       R/W                           R         R         VID [1] VID [0]
+                               0         0                             0         0
+TYPE:  R             R/W                                                                   R    R
+
+DEFAULT: 0           0                                                                     1    1
+
+VID [3:0] is the version ID. The default value will be changed according to the chip version.
+
+Reset Register                                                                             Address: R4_52h
+
+BIT:   7             6         5         4                             3         2         1    0
+                     Reserved  Reserved  Reserved                      Reserved  Reserved
+SYMBOL: Reserved     R/W       R/W       R/W                           R/W       R/W       RESETIB RESETDB
+                     1         0         0                             0         1
+TYPE:  R/W                                                                                 R/W  R/W
+
+DEFAULT: 1                                                                                 1    1
+
+RESETIB (bit 1) resets all control registers. When RESETIB is `0' the control registers are reset to the default
+values. When RESETIB is `1' the control registers operate normally. The control registers are also reset at power on
+by an internally generated power on reset signal.
+
+RESETDB (bit 0) resets the data path. When RESETDB is `0' the data path is reset. When RESETDB is `1' the data
+path is enabled. The data path is also reset at power on by an internally generated power-on-reset signal.
+
+UCLK Control Register                                                                      Address: R4_61h
+
+BIT:   7          6            5         4                             3         2         1    0
+                               Reserved  Reserved                      Reserved  Reserved
+SYMBOL: Reserved Reserved      R/W       R/W                           R/W       R/W       DIV4_PD Reserved
+                               1         0                             0         0
+TYPE:  R/W        R/W                                                                      R/W  R/W
+
+DEFAULT: 0        1                                                                        1    0
+
+DIV4_PD: power down UCLK2D used for MCLKOD generation (MCLKOD= UCLK2D * 1/A2),active high.
+Normally it is 0, only when bypass scaler it is 1, pass the Y component filter.
+
+201-1000-032 Rev1.13 07/23/2013                                                                              31
+CHRONTEL                                                                              CH7035B
+
+4.0 ELECTRICAL SPECIFICATIONS
+
+4.1 Absolute Maximum Ratings
+
+Symbol  Description                                   Min        Typ            Max        Units
+
+TSC     All 1.8V power supplies relative to GND       -0.5       Indefinite     2.5        V
+TAMB    All 3.3V power supplies relative to GND       -0.5                      5.0        V
+TAMB                                                                            VDDIO+0.5  Sec
+TSTOR   Input voltage of all digital pins             GND ­ 0.5                            °C
+TJ                                                                              70
+TVPS1   Analog output short circuit duration                                               °C
+TVPS2                                                                           85         °C
+TVPS3   Ambient operating temperature ( Commercial /  0                         150        °C
+        Automotive Grade 4 )                                                    150        °C
+                                                                                260        °C
+        Ambient operating temperature ( Industrial /  -40                       245        °C
+        Automotive Grade 3 )                                                    225
+
+        Storage temperature                           -65
+
+        Junction temperature
+
+        Vapor phase soldering ( 5 seconds )
+
+        Vapor phase soldering ( 11 seconds )
+
+        Vapor phase soldering ( 60 seconds )
+
+Note:
+1. Stresses greater than those listed under absolute maximum ratings may cause permanent damage to the device.
+These are stress ratings only. Functional operation of the device at these or any other conditions above those
+indicated under the normal operating condition of this specification is not recommended. Exposure to absolute
+maximum rating conditions for extended periods may affect reliability.
+2. The device is fabricated using high-performance CMOS technology. It should be handled as an ESD sensitive
+device. Voltage on any signal pin that exceeds the power Supply Voltages by more than ± 0.5V can induce
+permanent damage.
+3. The digital input voltage will follow the I/O Supply Voltage (VDDIO), the I/O Supply Voltage range is from
+1.2V to 3.3V.
+
+4.2 Recommended Operating Conditions
+
+Symbol    Description                                            Min Typ        Max        Units
+VDDMQ/
+VDDMS     SDRAM interface supply                                 3.135 3.3      3.5        V
+GNDMQ/
+GNDMS     SDRAM interface ground                                             0  1.89       V
+DVDD                                                                            3.5        V
+DGND      Digital Power Supply Voltage                           1.71 1.8       3.5        V
+AVDD      Digital ground                                                     0  1.89       V
+AGND      Analog power supply                                                   3.5
+VDDH      Analog ground                                          3.135 3.3      1.89       V
+VSSH      output driver power supply                                         0  3.5        V
+AVDD_PLL  output driver ground                                                             V
+AGND_PLL  PLLs power supply                                      3.135 3.3                 V
+VDDIO     PLLs ground                                                        0             V
+VDD18     Data I/O Supply Voltage                                                          V
+VDD33     Generic for all 1.8V supplies[1]                       1.71 1.8                  V
+          Generic for all 3.3V supplies[1]                                   0
+
+                                                                 1.14
+                                                                 1.71 1.8
+                                                                 3.135 3.3
+
+32                                                               201-1000-032 Rev1.13 07/23/2013
+    CHRONTEL                                                                                            CH7035B
+
+    4.3 Electrical Characteristics
+
+    (Operating Conditions: TA = 0°C ­ 70°C, VDD18=1.8V± 5%, VDD33 =2.5V ­ 3.5V)
+
+    Symbol Description                                                       Min      Typ          Max        Units
+
+    IVDD18  Total VDD18 supply current (1.8V supplies)                                111.8                   mA
+
+    IVDD33  Total VDD33 supply current (3.3V supplies) (Refer to note)                131                     mA
+
+    IVDDQ   Memory data interface supply current                                      0.30                    mA
+
+    IVDD_MEM Memory core supply current                                               20                      mA
+
+    IPD     Total Power Down Current[1]                                               <20                     uA
+
+    Notes:
+    1. If the chip is not in deep power down mode, the total power down current will be about 6mA. Most of the
+    leakage current is come from the SDRAM.
+
+    4.4 Digital Inputs / Outputs DC Specifications
+
+Symbol      Description                              Test               Min                Typ     Max            Unit
+VSDOL                                                Condition
+VSPIH       serial port data (SPD/SPDM/SPCM)                            GND-0.5                    0.4            V
+VSPIL       Output Low Voltage                       IOL = 3.0 mA       1.2
+VSPMIH      Serial Port (SPC, SPD) Input High                           GND-0.5
+            Voltage                                                     2.0                        VDD33 + 0.5 V
+            Serial Port (SPC, SPD,SPDM) Input
+            Low Voltage                                                                            0.4            V
+
+            Serial Port ( SPDM) Input High Voltage                                                 VDD33 + 0.5 V
+
+VHYS        Hysteresis of Serial Port Input                             0.25                                      V
+VDDCOL                                                                  GND-0.5
+VDDCIH      DDC serial port (DDC_SC,DDC_SD)                             2.0                        0.4
+VDDCIL      output Low voltage                                          GND-0.5
+VIRQH       DDC serial port (DDC_SD,HPD) input                          VDDIO*0.8                  VDDC (4) + 0.3V V
+            high voltage
+            DDC serial port (DDC_SD,HPD) input                                                     0.4            V
+            Low voltage
+                                                                                                   VDDIO+0.5      V
+            Interrupt pin (IRQ) output high voltage
+
+VIRQL       Interrupt pin (IRQ) output Low voltage                      GND-0.5                    0.4            V
+
+VI2SIL(5)   Audio input low voltage                                     GND-0.5                    0.4            V
+
+VI2SIH(5) Audio input high voltage                                      2.0                        VDD33+0.5      V
+
+VDATAIH     Data I/O (1) High Voltage                                   VDDIO/2+0.25               VDDIO + 0.5    V
+
+VDATAIL     Data I/O Low Voltage                                        GND-0.5                    VDDIO/2-0.25 V
+
+VMISCIH     Miscellaneous Input High Voltage (2)                        VDD33 ­ 0.5                VDD33 + 0.5 V
+
+VMISCIL     Miscellaneous Input Low Voltage (2)                         GND-0.5                    0.6            V
+VSYNCOH     Miscellaneous Output High Voltage (3)                       VDD33 x 0.8
+                                                                                                                  V
+
+VSYNCOL     Miscellaneous Output Low Voltage (3)                                                   0.3            V
+VH          single end output high voltage
+                                                     VDDH=3.3±5%        VDDH-0.01                  VDDH+0.01      V
+                                                     Rterm=50±1%
+                                                     Rswing=1.2K
+                                                     ±1%
+
+VL          single end output low voltage                               VDDH-0.6                   VDDH-0.4       V
+
+VS          single end output swing voltage                             400                        600            mV
+
+IMISMPU     Miscellaneous Input Pull Up Current (2) VIN = 0             0.5                        5.0            uA
+IMISCPD
+            Miscellaneous Input Pull Down Current    VIN = VDD33        0.1                        1.1            uA
+
+            (2)
+
+    Notes:
+    1. Applies to D[23:0], GCLK, H, V and DE. VDDIO is the I/O supply, ranging from 1.2V to 3.3V.
+
+    201-1000-032 Rev1.13 07/23/2013                                                                                  33
+CHRONTEL                                                                                     CH7035B
+
+2. Applies to RESETB and ATPG.
+3. Applies to HSO, VSO
+4. Applies to DDC_SC, DDC_SD,HPD, VDDC is DDC Standard voltage.
+5. Applies to I2S_D,I2S_CK, I2S_WS, and SPDIF@ CMOS mode.
+
+4.5 Digital Inputs / Outputs AC Specifications
+
+Symbol       Description                    Test Condition Min                     Typ  Max                  Unit
+fCRYSTAL
+fGCLK        Input (CRYSTAL) frequency                                             27   165                  MHz
+DCGCLK                                                                                  70                   MHz
+tGJIT        Input (GCLK) frequency                             1.5                10                        %
+tS                                                                                      80                   ns
+             Input (GCLK) Duty Cycle        TS + TH < 1.2ns     30                                           ns
+tH
+tSTEP        GCLK clock jitter tolerance                                                                     ns
+                                                                                                             ps
+             Setup Time: D[23:0], H, V and GCLK to D[23:0], H,
+                                                                             0.35
+             DE to GCLK                     V, DE = Vref
+
+             Hold Time: D[23:0], H, V and D[23:0], H, V, DE =
+                                                                             0.5
+             DE to GCLK                     Vref to GCLK
+
+             De-skew time increment                             50
+
+4.6 TMDS Output Specifications
+
+Table 9: TMDS output specification
+
+Symbol       Description                    Test Condition      Min                Typ Max                   Unit
+
+VH           single end output high         VDDH=3.3±5%         VDDH-0.01                         VDDH+0.01  V
+VL           voltage                        Rterm=50±1%         VDDH-0.6                                     V
+VS           single end output low voltage  Rswing=1.2K         400                               VDDH-0.4   mV
+TR           single end output swing        ±1%                                                              ps
+TF           voltage                                                                              600        ps
+TINTRA-SKEW  Rise time
+TINTER-SKEW                                                                        120                       Tpixel
+             Fall time                                                             120
+                                                                                   TBD
+             Intra-pair differential skew                                          0.01TPx
+                                                                                   el
+             Inter-pair differential skew
+
+34                                                                                201-1000-032 Rev1.13 07/23/2013
+CHRONTEL                                                                                          CH7035B
+
+5.0 PACKAGE DIMENSIONS                                                      BOTTOM VIEW
+
+                            TOP VIEW
+
+                           A                                                            B
+
+          22                     1                                    1                      B/2
+                                          88
+23                                                                                                 22
+
+                                                                  88                                   23
+
+                                                                         Pin 1
+
+                                              AC
+
+                                                             C/2
+
+         44                                67                     67                                      44 F
+                   45            66
+                                                                          66                          45
+G                                            I
+        H                                                                            D       E
+
+                              Figure 10: 88 Pin QFN Package (10 x 10 mm)
+
+Table of Dimensions
+
+No. of Leads                                         SYMBOL
+
+88 (10 X 10 mm)        A      B       C         D                 E      F              G    H         I
+
+Milli- MIN 9.90 6.60 6.60                       0.4               0.15 0.35             0.8   0        0.203
+meters MAX 10.10 8.25 8.25                                        0.25 0.60             0.9  0.05
+
+Notes:
+     1. Conforms to JEDEC standard JESD-30 MO-220.
+
+201-1000-032 Rev1.13 07/23/2013                                                                               35
+CHRONTEL                                                        CH7035B
+
+6.0 REVISION HISTORY         Description
+                             Official release.
+Rev. #  Date        Section  Delete BGA package and pin description
+1.0     03/16/2011           Update DVI video formats CH7035B supports
+1.1     09/21/2011  All      Update register map and descriptions
+                             Delete BGA package dimensions
+1.11 05/11/2012     1.0      Update the description of DID
+1.12 10/10/2012     2.3      Update the absolute maximum ratings
+1.13 07/23/2013     3.0      Update the package dimension
+                    4.0
+                    3.2
+
+                    4.1
+
+                    5.0
+
+36                           201-1000-032 Rev1.13 07/23/2013
+CHRONTEL                                                                        CH7035B
+
+                                     Disclaimer
+
+This document provides technical information for the user. Chrontel reserves the right to make changes
+at any time without notice to improve and supply the best possible product and is not responsible and
+does not assume any liability for misapplication or use outside the limits specified in this document. We
+provide no warranty for the use of our products and assume no liability for errors contained in this
+document. The customer should make sure that they have the most recent data sheet version. Customers
+should take appropriate action to ensure their use of the products does not infringe upon any patents.
+Chrontel, Inc. respects valid patent rights of third parties and does not infringe upon or assist others to
+infringe upon such rights.
+
+Chrontel PRODUCTS ARE NOT AUTHORIZED FOR AND SHOULD NOT BE USED WITHIN LIFE SUPPORT
+SYSTEMS OR NUCLEAR FACILITY APPLICATIONS WITHOUT THE SPECIFIC WRITTEN CONSENT OF
+Chrontel. Life support systems are those intended to support or sustain life and whose failure to perform when used
+as directed can reasonably expect to result in personal injury or death.
+
+                                       ORDERING INFORMATION
+
+Part Number Package Type               Operating Temperature Range              Minimum Order Quantity
+                                       Commercial : 0 to 70°C                              168/Tray
+CH7035B-BF   88QFN, Lead-free          Industrial : -40 to 85°C                            168/Tray
+CH7035B-BFI  88QFN, Lead-free
+
+Note:
+For BGA Package, please contact with Chrontel Sales Group
+
+                                             Chrontel
+
+                                       Chrontel International Limited
+
+                                                  129 Front Street, 5th floor,
+                                                 Hamilton, Bermuda HM12
+
+                                                       www.chrontel.com
+                                                 E-mail: sales@chrontel.com
+
+©2013 Chrontel - All Rights Reserved.
+
+201-1000-032 Rev1.13 07/23/2013                                                                         37
+
